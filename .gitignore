@@ -27,3 +27,6 @@ biblioteca/musica/*.flac
 *.pth
 *.onnx
 *.bin
+
+# Vídeos base de entrada (los prepara el Claude de la nube; ~1 MB cada uno)
+!entrada/*/base.mp4
