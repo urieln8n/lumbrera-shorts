@@ -26,6 +26,7 @@ PICO_RELATIVO = 3.0             # … y cuántas veces más que los fotogramas d
 VECINOS = 3
 ESCENA_MIN_S = 0.8              # escenas más cortas se juntan con la anterior
 SUPERMUESTREO = 2
+AAC_KBPS = "256k"               # con 192k el AAC llegó a crear un sobrepico de 3 dB en un ataque
 
 
 class VideoError(Exception):
@@ -143,7 +144,7 @@ def filtro_video(cortes: list[float], total_frames: int, ass: Path | None,
 def _poner_audio(out: Path, wav: Path, duracion: float) -> None:
     tmp = out.with_name(out.stem + "_audio.mp4")
     _run(["ffmpeg", "-y", "-nostdin", "-i", _rel(out), "-i", _rel(wav), "-map", "0:v", "-map", "1:a",
-          "-t", f"{duracion:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+          "-t", f"{duracion:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", AAC_KBPS, "-ar", "48000", "-ac", "2",
           "-movflags", "+faststart", _rel(tmp)])
     tmp.replace(out)
 
@@ -157,18 +158,19 @@ def montar(base: Path, ass: Path, audio: Path, mezcla: Path, informe_sonido: dic
     _run(["ffmpeg", "-y", "-nostdin", "-i", _rel(base), "-i", _rel(audio), "-filter_complex", filtro,
           "-map", "[v]", "-map", "1:a", "-frames:v", str(total_frames), "-t", f"{duracion:.3f}", "-r", str(config.FPS),
           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
-          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", _rel(out)])
+          "-c:a", "aac", "-b:a", AAC_KBPS, "-ar", "48000", "-ac", "2", "-movflags", "+faststart", _rel(out)])
     lufs, pico = sonido.medir(out)
-    techo, repasos = sonido.TECHO_TP, 0
-    while pico > sonido.TECHO_TP + 0.05 and repasos < 3:      # el AAC subió el pico: techo más bajo, solo el audio
-        techo -= pico - sonido.TECHO_TP + 0.2
-        niv = sonido.nivelar(mezcla, audio, techo, informe_sonido.get("ganancia_exacta_db"))
+    repasos, atenuados = 0, []
+    while pico > sonido.TECHO_TP + 0.05 and repasos < 4:   # sobrepico del AAC: se atenúa solo ese tramo del audio
+        tramos = sonido.picos_aac(out, sonido.TECHO_TP)
+        if not tramos:
+            break
+        sonido.atenuar_tramos(audio, tramos)
         _poner_audio(out, audio, duracion)
         lufs, pico = sonido.medir(out)
         repasos += 1
-        informe_sonido.update({"limite_db": niv["limite_db"], "lufs_final": niv["lufs_final"],
-                               "pico_final_dbtp": niv["pico_final_dbtp"]})
-    informe_sonido.update({"techo_aac_db": round(techo, 2), "repasos_aac": repasos,
+        atenuados += [{"t": round(tr["desde"], 2), "db": round(tr["exceso_db"] + 0.3, 1)} for tr in tramos]
+    informe_sonido.update({"repasos_aac": repasos, "tramos_atenuados": atenuados,
                            "lufs_mp4": round(lufs, 1), "pico_mp4_dbtp": round(pico, 1)})
     return {"escenas": escenas, "corte_suave_s": CORTE_S,
             "cierre_alargado_s": round(max(total_frames - base_frames, 0) / config.FPS, 3)}

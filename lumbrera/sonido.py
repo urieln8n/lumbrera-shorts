@@ -3,9 +3,10 @@
 Adaptado de vice-city-diario/app/factory/sonido.py (reglas del 26-nov):
 - Nivel en dos pasadas: se MIDE la mezcla y se corrige con UNA ganancia pareja de principio a fin (sin loudnorm, que
   con los picos de Kokoro se pasa a modo dinámico y el volumen sube y baja).
-- Limitador de pico real como ÚLTIMO paso (trabaja a 192 kHz, como el medidor EBU R128), techo -1,5 dBTP: el AAC
-  del mp4 sube el pico hasta 1,5 dB, así que render.py mide el mp4 y, si pasa de -1,5, rehace solo el audio con el
-  techo más bajo. El mp4 nunca debe pasar de -1,0 dBTP (riesgo_pico).
+- Limitador de pico real como ÚLTIMO paso (trabaja a 192 kHz, como el medidor EBU R128), techo -1,5 dBTP. El AAC
+  del mp4 puede crear un sobrepico de hasta 3 dB en un ataque brusco aunque el wav esté limpio: video.montar mide el
+  mp4 y, si pasa de -1,5, atenúa SOLO esos tramos (picos_aac + atenuar_tramos) y rehace la pista de audio. El mp4
+  nunca debe pasar de -1,0 dBTP (riesgo_pico).
 - Música MUSICA_BAJO_VOZ LU por debajo de la voz y con ducking: siempre bajo la voz.
 - Efectos sintetizados (sfx.py) con la ganancia relativa a la voz MEDIDA, así suenan igual aunque Kokoro saque la voz
   más alta o más baja.
@@ -84,6 +85,54 @@ def nivelar(premezcla: Path, final: Path, techo: float = TECHO_TP, ganancia: flo
         ganancia += LUFS_OBJETIVO - fin_i
     return {"ganancia": ganancia, "limite_db": round(limite, 2), "lufs_final": round(fin_i, 1),
             "pico_final_dbtp": round(fin_tp, 1)}
+
+
+def picos_aac(mp4: Path, techo: float = TECHO_TP, ventana_s: float = 0.01) -> list[dict]:
+    """Tramos del audio YA codificado (AAC del mp4) cuyo pico real pasa de `techo` dBTP: [{desde, hasta, exceso_db}].
+    Se decodifica a 192 kHz (×4, como el medidor EBU R128) para ver los picos entre muestras."""
+    import numpy as np
+
+    sr = 48000 * SOBREMUESTREO
+    proc = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(mp4), "-vn",
+                           "-af", f"aresample={sr}", "-f", "f32le", "-ac", "2", "-"], capture_output=True)
+    a = np.abs(np.frombuffer(proc.stdout, np.float32).reshape(-1, 2)).max(axis=1)
+    n = int(sr * ventana_s)
+    if not len(a) or not n:
+        return []
+    picos = a[: len(a) // n * n].reshape(-1, n).max(axis=1)
+    db = 20 * np.log10(np.maximum(picos, 1e-9))
+    tramos: list[dict] = []
+    for i in np.flatnonzero(db > techo):
+        t0, t1, ex = i * ventana_s, (i + 1) * ventana_s, float(db[i] - techo)
+        if tramos and t0 - tramos[-1]["hasta"] < 0.05:
+            tramos[-1]["hasta"] = t1
+            tramos[-1]["exceso_db"] = max(tramos[-1]["exceso_db"], ex)
+        else:
+            tramos.append({"desde": t0, "hasta": t1, "exceso_db": ex})
+    return tramos
+
+
+def atenuar_tramos(wav: Path, tramos: list[dict], margen_db: float = 0.3, alrededor_s: float = 0.03,
+                   rampa_s: float = 0.015) -> None:
+    """Baja solo esos tramos (exceso + margen dB, con rampas suaves) y reescribe el wav. Para el sobrepico del AAC en
+    un ataque brusco (p. ej., el golpe del 0 junto a una palabra): bajar el techo de todo el Short no lo arregla,
+    porque el wav ya está por debajo del techo; el pico lo crea el códec en ese punto."""
+    import numpy as np
+    import soundfile as sf
+
+    audio, sr = sf.read(str(wav), dtype="float32", always_2d=True)
+    gan = np.ones(len(audio), dtype=np.float32)
+    for tr in tramos:
+        g = 10 ** (-(tr["exceso_db"] + margen_db) / 20)
+        a = max(int((tr["desde"] - alrededor_s) * sr), 0)
+        b = min(int((tr["hasta"] + alrededor_s) * sr), len(audio))
+        r = max(int(rampa_s * sr), 1)
+        curva = np.full(b - a, g, dtype=np.float32)
+        sube = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, min(r, len(curva))))
+        curva[: len(sube)] = 1 - (1 - g) * sube
+        curva[len(curva) - len(sube):] = np.minimum(curva[len(curva) - len(sube):], (1 - (1 - g) * sube)[::-1])
+        gan[a:b] = np.minimum(gan[a:b], curva)
+    sf.write(str(wav), audio * gan[:, None], sr, subtype="FLOAT")
 
 
 def riesgo_pico(pico_dbtp: float | None) -> str | None:
