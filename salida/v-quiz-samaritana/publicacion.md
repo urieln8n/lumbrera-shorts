@@ -5,8 +5,8 @@ Serie **Lumbrera** en el canal **Brote | Fe que Transforma** (@brotedelaraiz) ·
 | | |
 |---|---|
 | Publicar | domingo 06-12-2026 a las 21:00 · **solo con el visto bueno de Andrés** |
-| Vídeo | `salida/v-quiz-samaritana/final.mp4` · 1080x1920 · 30 fps · 37,3 s |
-| Audio | −14,1 LUFS · pico real −1,8 dBTP (máximo −1,0) |
+| Vídeo | `salida/v-quiz-samaritana/final.mp4` · 1080x1920 · 30 fps · 37,4 s |
+| Audio | −14,1 LUFS · pico real −1,7 dBTP (máximo −1,0) |
 | Voz | Kokoro `ef_dora` |
 | Música | lumbrera-gospel-01.wav · ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado) |
 | Audiencia | No, no es contenido creado para niños |
@@ -60,4 +60,3 @@ Respuestas:
 ## Avisos del montaje
 
 - La frase 2 empieza 0.46 s tarde (la anterior no cabía)
-- Cierre alargado 0.87 s (último fotograma congelado) para que la última frase acabe entera

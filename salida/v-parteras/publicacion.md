@@ -5,8 +5,8 @@ Serie **Lumbrera** en el canal **Brote | Fe que Transforma** (@brotedelaraiz) ·
 | | |
 |---|---|
 | Publicar | viernes 04-12-2026 a las 13:00 · **solo con el visto bueno de Andrés** |
-| Vídeo | `salida/v-parteras/final.mp4` · 1080x1920 · 30 fps · 16,7 s |
-| Audio | −14,0 LUFS · pico real −1,8 dBTP (máximo −1,0) |
+| Vídeo | `salida/v-parteras/final.mp4` · 1080x1920 · 30 fps · 17,4 s |
+| Audio | −14,1 LUFS · pico real −1,7 dBTP (máximo −1,0) |
 | Voz | Kokoro `ef_dora` |
 | Música | lumbrera-piano-01.wav · ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado) |
 | Audiencia | No, no es contenido creado para niños |
@@ -52,4 +52,4 @@ Serie **Lumbrera** en el canal **Brote | Fe que Transforma** (@brotedelaraiz) ·
 
 ## Avisos del montaje
 
-- Cierre alargado 0.40 s (último fotograma congelado) para que la última frase acabe entera
+- Ninguno

@@ -5,8 +5,8 @@ Serie **Lumbrera** en el canal **Brote | Fe que Transforma** (@brotedelaraiz) ·
 | | |
 |---|---|
 | Publicar | sábado 05-12-2026 a las 21:00 · **solo con el visto bueno de Andrés** |
-| Vídeo | `salida/v-completa-padres/final.mp4` · 1080x1920 · 30 fps · 17,3 s |
-| Audio | −14,1 LUFS · pico real −2,7 dBTP (máximo −1,0) |
+| Vídeo | `salida/v-completa-padres/final.mp4` · 1080x1920 · 30 fps · 17,4 s |
+| Audio | −14,0 LUFS · pico real −1,9 dBTP (máximo −1,0) |
 | Voz | Kokoro `ef_dora` |
 | Música | lumbrera-piano-01.wav · ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado) |
 | Audiencia | No, no es contenido creado para niños |
@@ -52,4 +52,4 @@ Aprende lo que dice la Biblia sobre la familia y muchos temas más en Lumbrera, 
 
 ## Avisos del montaje
 
-- Cierre alargado 0.97 s (último fotograma congelado) para que la última frase acabe entera
+- Ninguno

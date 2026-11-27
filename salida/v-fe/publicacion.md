@@ -5,7 +5,7 @@ Serie **Lumbrera** en el canal **Brote | Fe que Transforma** (@brotedelaraiz) ·
 | | |
 |---|---|
 | Publicar | viernes 04-12-2026 a las 21:00 · **solo con el visto bueno de Andrés** |
-| Vídeo | `salida/v-fe/final.mp4` · 1080x1920 · 30 fps · 26,9 s |
+| Vídeo | `salida/v-fe/final.mp4` · 1080x1920 · 30 fps · 27,4 s |
 | Audio | −14,1 LUFS · pico real −1,8 dBTP (máximo −1,0) |
 | Voz | Kokoro `ef_dora` |
 | Música | lumbrera-pad-02.wav · ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado) |
@@ -56,4 +56,4 @@ Aprende lo que dice la Biblia sobre la fe, la oración, el perdón y más en Lum
 
 ## Avisos del montaje
 
-- Cierre alargado 0.47 s (último fotograma congelado) para que la última frase acabe entera
+- Ninguno

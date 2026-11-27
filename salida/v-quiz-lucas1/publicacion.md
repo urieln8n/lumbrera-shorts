@@ -5,8 +5,8 @@ Serie **Lumbrera** en el canal **Brote | Fe que Transforma** (@brotedelaraiz) ·
 | | |
 |---|---|
 | Publicar | sábado 05-12-2026 a las 13:00 · **solo con el visto bueno de Andrés** |
-| Vídeo | `salida/v-quiz-lucas1/final.mp4` · 1080x1920 · 30 fps · 37,3 s |
-| Audio | −14,1 LUFS · pico real −1,7 dBTP (máximo −1,0) |
+| Vídeo | `salida/v-quiz-lucas1/final.mp4` · 1080x1920 · 30 fps · 37,4 s |
+| Audio | −14,0 LUFS · pico real −1,7 dBTP (máximo −1,0) |
 | Voz | Kokoro `ef_dora` |
 | Música | lumbrera-pad-02.wav · ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado) |
 | Audiencia | No, no es contenido creado para niños |
@@ -59,4 +59,4 @@ Vive esta Navidad aprendiendo la Biblia con Lumbrera, una serie de Brote | Fe qu
 
 ## Avisos del montaje
 
-- Cierre alargado 0.87 s (último fotograma congelado) para que la última frase acabe entera
+- Ninguno
