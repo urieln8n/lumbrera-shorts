@@ -33,7 +33,7 @@ Serie **Lumbrera** en el canal **Brote | Fe que Transforma** (@brotedelaraiz) ·
 ## Comentario fijado
 
 ```
-¿Lo sabías o te pilló? 👇 Juega el reto de hoy gratis: https://genesis.andresrendon.com/?reto
+¿Lo sabías o te sorprendió? 👇 Juega el reto de hoy gratis: https://genesis.andresrendon.com/?reto
 ```
 
 ## Voz
