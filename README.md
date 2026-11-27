@@ -59,8 +59,8 @@ Opcionales:
 
 | Campo | Qué es |
 |---|---|
-| `voz[i].respuesta` | `true` si esa frase revela una respuesta. Si no se pone, se detecta por el texto («¡Falso!», «¡Verdadero!», «La respuesta es…», «¡Correcto!», «Es la B»…). Una frase que empieza con «¿» nunca cuenta como respuesta. |
-| `cuenta` | Segundos de cuenta atrás antes de cada respuesta (un tic por segundo). Por defecto 3; `0` = sin tics. |
+| `voz[i].respuesta` | `true` si esa frase revela una respuesta. Si no se pone, se detecta por el texto: «¡Falso!», «¡Verdadero!», «La respuesta es…», «¡Correcto!», «Es la B»… o cualquier frase que empiece por «¡» justo después de una pregunta («¡Gabriel! Lucas 1:19.»), salvo en `versiculos`. Una frase que empieza con «¿» nunca cuenta como respuesta. |
+| `cuenta` | Segundos de cuenta atrás antes de cada respuesta: un tic por segundo en los N segundos justo antes de la frase de la respuesta (cuando el vídeo base enseña el 3, el 2 y el 1), aunque la voz siga hablando. `0` = sin tics. Si no se pone, hasta 3 tics y solo en el silencio antes de la respuesta. |
 | `escenas` | Segundos de los cambios de escena del vídeo base, p. ej. `[5.4, 10.9, 21.7]`. Si no se pone, se detectan solos. |
 | `efectos` | Efectos a mano: `[{"t": 8.6, "sonido": "tic"}, {"t": 10.9, "sonido": "campanita"}]`. Sustituyen a los automáticos (el golpe del segundo 0 se queda). |
 | `enlace` | Parámetro del enlace a la app: `?reto` (por defecto), `?temas` (por defecto en `versiculos`) o `?coleccion`. |
@@ -69,20 +69,27 @@ Opcionales:
 | `musica` | Nombre de una pista concreta de `musica/`. Si no se pone, se elige una al azar. |
 
 **Reglas del texto**: citas de la Reina-Valera 1960 solo en fragmentos cortos y siempre con libro, capítulo y
-versículo; el contenido sale de los datos ya revisados de la app. La voz lee las citas así: «Génesis 42:8» → «Génesis
-42, versículo 8», y la web como «génesis punto andrés rendón punto com». En los subtítulos se ve tal cual está escrito.
+versículo; el contenido sale de los datos ya revisados de la app. La voz lee las citas como se dicen de palabra
+(«Lucas 24:11» → «Lucas 24, 11»; «Lucas 2:25-28» → «Lucas 2, 25 al 28») y la web como «génesis punto andrés rendón
+punto com». En los subtítulos se ve tal cual está escrito.
+
+**Tiempo de cada frase**: Kokoro lee unas 2,7 palabras por segundo y la web sola ocupa unos 2 s. La frase final con
+«…genesis.andresrendon.com» necesita unos 4 s: si el cierre dura 3,6 s, el vídeo se alarga solo lo que falte.
 
 ## Qué hace el montaje
 
-1. **Voz** (Kokoro, en la CPU): cada frase se genera aparte y empieza exactamente en su segundo. Si no cabe antes de
-   la siguiente, se vuelve a generar un poco más rápida (como mucho ×1,25) y se avisa. Acento latinoamericano por
-   defecto (seseo y yeísmo); `LUMBRERA_ACENTO=es` para el de España.
+1. **Voz** (Kokoro, en la CPU): cada frase se genera aparte y empieza en su segundo; las pausas largas entre frases
+   se dejan en 0,2 s. Nunca suenan dos frases a la vez. Si una no cabe antes de la siguiente: primero se acelera un
+   poco (hasta ×1,08); si no basta, la siguiente se retrasa (hasta 0,5 s) o, si es la última, se alarga el cierre
+   congelando su último fotograma (hasta 1,5 s); solo después se acelera más (hasta ×1,15) y se avisa. Acento
+   latinoamericano por defecto (seseo y yeísmo); `LUMBRERA_ACENTO=es` para el de España.
 2. **Subtítulos palabra a palabra**: los tiempos salen del alineado forzado de WhisperX (en la CPU) con el texto
    exacto del guion, no de una transcripción. Baloo 2 ExtraBold, crema `#F4F1EA` con borde oscuro y la palabra que
    suena en ámbar `#F2C46B`. Grupos de 1 a 3 palabras en una línea, entre x = 140 y x = 940 (los botones de YouTube
    tapan la derecha), y siempre por encima del 18 % inferior: no se pinta nada por debajo de y = 1550.
 3. **Efectos** (sintetizados aquí mismo, sin licencias de terceros): golpe suave con whoosh en el segundo 0, un tic
-   por segundo de cada cuenta atrás y una campanita en cada respuesta, en el corte de escena que la revela.
+   por segundo de cada cuenta atrás y una campanita en cada respuesta, en el segundo que marca el guion (el de la
+   revelación en pantalla), aunque la voz llegue un poco tarde.
 4. **Música** suave al azar de `musica/`, 13 LU por debajo de la voz y con ducking (baja aún más cuando se habla).
 5. **Imagen**: zoom lento (Ken Burns) del 100 al 104 % en cada escena. Las escenas alternan acercar y alejar, así la
    escala es la misma en cada corte, y cada cambio de escena lleva un **corte suave** (fundido de 0,3 s desde el último

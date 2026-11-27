@@ -50,6 +50,12 @@ def generar(gid: str, voz_id: str | None = None, aviso=print) -> dict:
     aviso(f"[{gid}] voz ({voz_id})…")
     lineas, av = voz.sintetizar_lineas(g["voz"], voz_id, trabajo / "voz", duracion)
     avisos += av
+    duracion_base = duracion
+    fin_voz = max(ln["inicio"] + ln["dur"] for ln in lineas)
+    if fin_voz + 0.3 > duracion:          # la última frase no cabe: se congela el cierre lo que falte
+        duracion = round(round((fin_voz + 0.3) * config.FPS) / config.FPS, 3)
+        avisos.append(f"Cierre alargado {duracion - duracion_base:.2f} s (último fotograma congelado) para que la "
+                      f"última frase acabe entera")
     pista_voz = voz.montar_pista(lineas, trabajo / "voz.wav", duracion)
 
     aviso(f"[{gid}] subtítulos (WhisperX en la CPU)…")
@@ -60,10 +66,10 @@ def generar(gid: str, voz_id: str | None = None, aviso=print) -> dict:
     subtitulos.escribir_srt(lineas, salida / "subtitulos.srt")
 
     if g.get("escenas") is not None:
-        cortes = video.limpiar_cortes([float(x) for x in g["escenas"]], duracion)
+        cortes = video.limpiar_cortes([float(x) for x in g["escenas"]], duracion_base)
         origen_cortes = "guion"
     else:
-        cortes = video.detectar_escenas(base, duracion)
+        cortes = video.detectar_escenas(base, duracion_base)
         origen_cortes = "detectados en el vídeo"
     eventos, respuestas = guion.efectos(g, lineas, cortes, duracion)
 
@@ -75,7 +81,7 @@ def generar(gid: str, voz_id: str | None = None, aviso=print) -> dict:
     aviso(f"[{gid}] montaje ({len(cortes) + 1} escenas)…")
     final = salida / "final.mp4"
     inf_video = video.montar(base, trabajo / "subs.ass", trabajo / "audio_final.wav", trabajo / "mezcla.wav",
-                             inf_sonido, final, cortes, duracion)
+                             inf_sonido, final, cortes, duracion, duracion_base)
 
     comprobado = video.sondear(final)
     if (comprobado["ancho"], comprobado["alto"], comprobado["fps"]) != (config.W, config.H, config.FPS):

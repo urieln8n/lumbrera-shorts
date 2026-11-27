@@ -35,7 +35,7 @@ VOZ_KOKORO = os.getenv("LUMBRERA_VOZ", "ef_dora")
 VELOCIDAD_VOZ = float(os.getenv("LUMBRERA_VELOCIDAD_VOZ", "1.0"))
 # Acento: «latam» (espeak es-419: seseo y yeísmo, para el público latinoamericano) o «es» (castellano, con ceceo).
 ACENTO = os.getenv("LUMBRERA_ACENTO", "latam").strip().lower()
-VELOCIDAD_MAX = 1.25                    # si una frase no cabe en su hueco, se acelera como mucho a ×1,25
+VELOCIDAD_MAX = 1.15                    # aceleración máxima de una frase que no cabe (más ya suena atropellada)
 
 # Motores que se REUTILIZAN de donde ya están (no se duplican modelos ni entornos):
 #  - Kokoro: el modelo está en la caché de Hugging Face (~/.cache/huggingface), igual que el de WhisperX.

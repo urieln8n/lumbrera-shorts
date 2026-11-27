@@ -103,25 +103,32 @@ def _segmentos(cortes: list[float], total_frames: int) -> list[tuple[int, int]]:
     return [(a, b) for a, b in zip(marcas, marcas[1:]) if b > a]
 
 
-def filtro_video(cortes: list[float], total_frames: int, ass: Path | None) -> tuple[str, list[dict]]:
-    """filter_complex: escenas con Ken Burns + cortes suaves + subtítulos. Devuelve (filtro, escenas)."""
+def filtro_video(cortes: list[float], total_frames: int, ass: Path | None,
+                 base_frames: int | None = None) -> tuple[str, list[dict]]:
+    """filter_complex: escenas con Ken Burns + cortes suaves + subtítulos. Devuelve (filtro, escenas).
+    Si total_frames > base_frames (la última frase no cabía), el último fotograma del base (el cierre) se congela lo
+    que falte, ANTES del zoom: el Ken Burns sigue suave hasta el final."""
     W, H, fps = config.W, config.H, config.FPS
-    segs = _segmentos(cortes, total_frames)
+    base_frames = base_frames or total_frames
+    extra = max(total_frames - base_frames, 0)
+    segs = _segmentos(cortes, base_frames)
     d_frames = round(CORTE_S * fps)
     f = [f"[0:v]fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,"
          f"split={len(segs)}" + "".join(f"[s{i}]" for i in range(len(segs)))]
     escenas = []
     for i, (a, b) in enumerate(segs):
-        n = b - a
+        ultimo = i == len(segs) - 1
+        n = b - a + (extra if ultimo else 0)
         u = f"on/{max(n - 1, 1)}"            # 0 → 1 a lo largo de la escena
         acerca = i % 2 == 0                  # escenas pares acercan (100→104 %), impares alejan (104→100 %)
         z = f"1+{ZOOM_FINAL - 1:.4f}*" + (u if acerca else f"(1-{u})")
         cola = f",tpad=stop_mode=clone:stop={d_frames}" if i < len(segs) - 1 else ""
-        f.append(f"[s{i}]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS,"
+        congela = f"tpad=stop_mode=clone:stop={extra}," if ultimo and extra else ""
+        f.append(f"[s{i}]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS,{congela}"
                  f"scale={W * SUPERMUESTREO}:{H * SUPERMUESTREO}:flags=lanczos,"
                  f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={fps},"
                  f"setsar=1,format=yuv420p{cola}[k{i}]")
-        escenas.append({"desde": round(a / fps, 3), "hasta": round(b / fps, 3),
+        escenas.append({"desde": round(a / fps, 3), "hasta": round((a + n) / fps, 3),
                         "zoom": "100→104 %" if acerca else "104→100 %"})
     actual, acumulado = "k0", segs[0][1] - segs[0][0]
     for i in range(1, len(segs)):
@@ -142,9 +149,10 @@ def _poner_audio(out: Path, wav: Path, duracion: float) -> None:
 
 
 def montar(base: Path, ass: Path, audio: Path, mezcla: Path, informe_sonido: dict, out: Path,
-           cortes: list[float], duracion: float) -> dict:
+           cortes: list[float], duracion: float, duracion_base: float | None = None) -> dict:
     total_frames = round(duracion * config.FPS)
-    filtro, escenas = filtro_video(cortes, total_frames, ass)
+    base_frames = round((duracion_base or duracion) * config.FPS)
+    filtro, escenas = filtro_video(cortes, total_frames, ass, base_frames)
     out.parent.mkdir(parents=True, exist_ok=True)
     _run(["ffmpeg", "-y", "-nostdin", "-i", _rel(base), "-i", _rel(audio), "-filter_complex", filtro,
           "-map", "[v]", "-map", "1:a", "-frames:v", str(total_frames), "-t", f"{duracion:.3f}", "-r", str(config.FPS),
@@ -162,4 +170,5 @@ def montar(base: Path, ass: Path, audio: Path, mezcla: Path, informe_sonido: dic
                                "pico_final_dbtp": niv["pico_final_dbtp"]})
     informe_sonido.update({"techo_aac_db": round(techo, 2), "repasos_aac": repasos,
                            "lufs_mp4": round(lufs, 1), "pico_mp4_dbtp": round(pico, 1)})
-    return {"escenas": escenas, "corte_suave_s": CORTE_S}
+    return {"escenas": escenas, "corte_suave_s": CORTE_S,
+            "cierre_alargado_s": round(max(total_frames - base_frames, 0) / config.FPS, 3)}

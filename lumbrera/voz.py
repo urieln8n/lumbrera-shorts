@@ -28,7 +28,8 @@ LIBROS = ("Génesis|Éxodo|Levítico|Números|Deuteronomio|Josué|Jueces|Rut|Sam
           "Joel|Amós|Abdías|Jonás|Miqueas|Nahúm|Habacuc|Sofonías|Hageo|Zacarías|Malaquías|Mateo|Marcos|Lucas|Juan|"
           "Hechos|Romanos|Corintios|Gálatas|Efesios|Filipenses|Colosenses|Tesalonicenses|Timoteo|Tito|Filemón|"
           "Hebreos|Santiago|Pedro|Judas|Apocalipsis")
-# «Génesis 42:8» → «Génesis 42, versículo 8»; «Génesis 1:26-31» → «Génesis 1, versículos 26 al 31»
+# «Lucas 24:11» → «Lucas 24, 11»; «Génesis 1:26-31» → «Génesis 1, 26 al 31» (como se citan de palabra; «versículo»
+# alargaba cada cita medio segundo y las frases no cabían en su hueco)
 CITA_RE = re.compile(rf"\b((?:[123]\s)?(?:{LIBROS}))\s+(\d{{1,3}}):(\d{{1,3}})(?:\s*[-–]\s*(\d{{1,3}}))?")
 WEB_RE = re.compile(r"\bgenesis\.andresrendon\.com(/\S*)?", re.I)
 WEB_DICHA = "génesis punto andrés rendón punto com"
@@ -37,8 +38,8 @@ WEB_DICHA = "génesis punto andrés rendón punto com"
 def _cita_dicha(m: re.Match) -> str:
     libro, cap, v1, v2 = m.groups()
     if v2:
-        return f"{libro} {cap}, versículos {v1} al {v2}"
-    return f"{libro} {cap}, versículo {v1}"
+        return f"{libro} {cap}, {v1} al {v2}"
+    return f"{libro} {cap}, {v1}"
 
 
 def para_voz(texto: str) -> str:
@@ -74,7 +75,7 @@ def sintetizar(texto: str, voz: str, salida: Path, velocidad: float | None = Non
     if not trozos:
         raise RuntimeError(f"Kokoro no devolvió audio para: {texto!r}")
     audio = np.concatenate([np.asarray(t, dtype=np.float32) for t in trozos])
-    audio = recortar(audio)
+    audio = acortar_pausas(recortar(audio))
     sf.write(str(salida), audio, SR)
     return len(audio) / SR
 
@@ -95,24 +96,76 @@ def recortar(audio, umbral_db: float = -40.0, fundido_ms: float = 3.0, cola_ms: 
     return audio
 
 
+def acortar_pausas(audio, max_s: float = 0.2, desde_s: float = 0.25, umbral_db: float = -38.0):
+    """Los silencios de Kokoro entre frases (0,3-0,5 s) se dejan en max_s: la voz suena más viva y cabe en su hueco."""
+    import numpy as np
+
+    w = int(SR * 0.02)
+    env = np.sqrt(np.convolve(audio.astype(np.float64) ** 2, np.ones(w) / w, mode="same"))
+    callado = env < 10 ** (umbral_db / 20)
+    trozos, i, n = [], 0, len(audio)
+    while i < n:
+        j = i
+        while j < n and callado[j] == callado[i]:
+            j += 1
+        if callado[i] and j - i > SR * desde_s and i > 0 and j < n:
+            m = int(SR * max_s) // 2
+            trozos += [audio[i:i + m], audio[j - m:j]]
+        else:
+            trozos.append(audio[i:j])
+        i = j
+    return np.concatenate(trozos) if trozos else audio
+
+
+def _ajustar(texto: str, voz: str, wav: Path, objetivo: float, vel_max: float) -> tuple[float, float]:
+    """Genera la frase; si dura más que `objetivo`, la repite más rápida (la velocidad de Kokoro no es proporcional:
+    hasta 4 intentos) sin pasar de vel_max. Devuelve (duración, velocidad)."""
+    vel = config.VELOCIDAD_VOZ
+    dur = sintetizar(texto, voz, wav, vel)
+    for _ in range(4):
+        if dur <= objetivo or vel >= vel_max - 1e-3 or objetivo <= 0:
+            break
+        vel = min(vel * dur / objetivo * 1.02, vel_max)
+        dur = sintetizar(texto, voz, wav, vel)
+    return dur, vel
+
+
+HUECO = 0.15          # silencio mínimo entre dos frases
+VEL_SUAVE = 1.08      # aceleración que no se nota
+MAX_RETRASO = 0.5     # lo que puede retrasarse una frase si la anterior no cabe
+MAX_ALARGAR = 1.5     # lo que puede alargarse el último plano (cierre congelado) si la última frase no cabe
+
+
 def sintetizar_lineas(lineas: list[dict], voz: str, carpeta: Path, duracion_video: float) -> tuple[list[dict], list[str]]:
-    """[{t, texto}] → [{t, texto, inicio, dur, velocidad, wav}]. Cada frase empieza EXACTAMENTE en su segundo (el vídeo
-    base no se mueve). Si no cabe antes de la siguiente frase (o del final del vídeo), se vuelve a generar más rápida,
-    hasta ×VELOCIDAD_MAX; si ni así cabe, se avisa."""
+    """[{t, texto}] → [{t, texto, inicio, dur, velocidad, wav}]. Nunca dos voces a la vez.
+
+    Cada frase empieza en su segundo. Si no cabe antes de la siguiente (o del final del vídeo):
+      1. se acelera un poco, hasta ×VEL_SUAVE;
+      2. si aun así no cabe, la siguiente frase se retrasa (hasta MAX_RETRASO) o, si es la última, el vídeo se alarga
+         congelando el cierre (hasta MAX_ALARGAR: generar lo calcula con el fin de la última frase);
+      3. solo si tampoco basta, se acelera hasta ×VELOCIDAD_MAX y se avisa.
+    """
     carpeta.mkdir(parents=True, exist_ok=True)
     out, avisos = [], []
+    fin_anterior = None
     for i, ln in enumerate(lineas):
         wav = carpeta / f"linea_{i:02d}.wav"
-        fin_hueco = lineas[i + 1]["t"] - 0.12 if i + 1 < len(lineas) else duracion_video - 0.25
-        hueco = fin_hueco - ln["t"]
-        vel = config.VELOCIDAD_VOZ
-        dur = sintetizar(ln["texto"], voz, wav, vel)
-        if dur > hueco > 0:
-            vel = min(config.VELOCIDAD_VOZ * dur / hueco * 1.03, config.VELOCIDAD_MAX)
-            dur = sintetizar(ln["texto"], voz, wav, vel)
-            avisos.append(f"La frase {i + 1} no cabía en {hueco:.2f} s: generada a ×{vel:.2f}"
-                          + ("" if dur <= hueco else f" y aun así dura {dur:.2f} s (se pisa con la siguiente)"))
-        out.append({**ln, "inicio": ln["t"], "dur": round(dur, 3), "velocidad": round(vel, 3), "wav": wav})
+        inicio = ln["t"] if fin_anterior is None else max(ln["t"], fin_anterior + HUECO)
+        if inicio - ln["t"] > 0.01:
+            avisos.append(f"La frase {i + 1} empieza {inicio - ln['t']:.2f} s tarde (la anterior no cabía)")
+        if i + 1 < len(lineas):
+            limpio = lineas[i + 1]["t"] - HUECO
+            tope = lineas[i + 1]["t"] + MAX_RETRASO - HUECO
+        else:
+            limpio = duracion_video - 0.3
+            tope = duracion_video + MAX_ALARGAR - 0.3
+        dur, vel = _ajustar(ln["texto"], voz, wav, limpio - inicio, VEL_SUAVE)
+        if inicio + dur > tope:
+            dur, vel = _ajustar(ln["texto"], voz, wav, tope - inicio, config.VELOCIDAD_MAX)
+            avisos.append(f"La frase {i + 1} no cabía: generada a ×{vel:.2f}"
+                          + ("" if inicio + dur <= tope else f" y aun así acaba en {inicio + dur:.2f} s"))
+        out.append({**ln, "inicio": round(inicio, 3), "dur": round(dur, 3), "velocidad": round(vel, 3), "wav": wav})
+        fin_anterior = inicio + dur
     return out, avisos
 
 

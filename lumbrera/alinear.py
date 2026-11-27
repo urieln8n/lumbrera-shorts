@@ -2,7 +2,7 @@
 
 No se transcribe: al modelo de alineado (wav2vec2 en español) se le da el texto EXACTO que lee la voz y solo calcula
 cuándo suena cada palabra. Los subtítulos enseñan lo que pone el guion («Génesis 42:8») y el alineado usa lo que dice
-la voz («génesis cuarenta y dos versículo ocho»): palabras_dichas() traduce una cosa a la otra.
+la voz («génesis cuarenta y dos ocho»): palabras_dichas() traduce una cosa a la otra.
 
 Corre en la CPU (CUDA_VISIBLE_DEVICES vacío): no compite por la GPU con la cola de Vice City Diario.
 """
@@ -61,7 +61,7 @@ def palabras_dichas(texto: str) -> tuple[list[str], list[list[str]]]:
         m = re.fullmatch(r"(\d{1,3}):(\d{1,3})(?:[-–](\d{1,3}))?", b)
         if m and i and voz.CITA_RE.search(f"{_base(tokens[i - 1])} {b}"):
             cap, v1, v2 = m.groups()
-            dicho = f"{cap} versículos {v1} al {v2}" if v2 else f"{cap} versículo {v1}"
+            dicho = f"{cap} {v1} al {v2}" if v2 else f"{cap} {v1}"
             dichas.append(_en_letras(dicho))
             continue
         dichas.append(_en_letras(t))

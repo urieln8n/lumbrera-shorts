@@ -9,8 +9,10 @@ Cada frase empieza en su segundo «t», sincronizada con las escenas del vídeo 
 
 Opcionales:
   voz[i].respuesta: true   esta frase revela una respuesta (campanita). Si no se marca, se detecta por el texto:
-                           «¡Falso!», «¡Verdadero!», «La respuesta es…», «¡Correcto!», «Es la B»…
-  "cuenta": 3              segundos de cuenta atrás antes de cada respuesta (un tic por segundo; 0 = sin tics)
+                           «¡Falso!», «¡Verdadero!», «La respuesta es…», «¡Correcto!», «Es la B»… o cualquier frase
+                           que empiece por «¡» justo después de una pregunta («¡Gabriel! Lucas 1:19.»)
+  "cuenta": 3              segundos de cuenta atrás antes de cada respuesta: un tic por segundo, en los N segundos
+                           justo antes de la respuesta (0 = sin tics). Sin «cuenta», 3 tics solo si caben en silencio
   "escenas": [5.2, 11.6]   segundos de los cambios de escena del vídeo base; si no se da, se detectan solos
   "efectos": [{"t": 8.6, "sonido": "tic"}]   efectos a mano (sustituyen a los automáticos, salvo el golpe del 0)
   "enlace": "?reto"        parámetro del enlace a la app (?reto, ?temas, ?coleccion)
@@ -108,22 +110,29 @@ def comprobar(g: dict, carpeta: Path, duracion_video: float) -> tuple[dict, list
     if errores:
         raise GuionError("El guion no cumple las reglas:\n  - " + "\n  - ".join(errores))
 
-    for ln in lineas:
+    for i, ln in enumerate(lineas):
         if ln["respuesta"] is None:
-            # una pregunta («¿Verdadero o falso?…») nunca revela la respuesta
-            ln["respuesta"] = (not ln["texto"].lstrip("¡ ").startswith("¿")
-                               and bool(RESPUESTA_RE.match(_norm(ln["texto"]))))
+            texto = ln["texto"].lstrip()
+            if texto.lstrip("¡ ").startswith("¿"):      # una pregunta («¿Verdadero o falso?…») nunca es la respuesta
+                ln["respuesta"] = False
+            elif RESPUESTA_RE.match(_norm(texto)):
+                ln["respuesta"] = True
+            else:
+                # «¡Gabriel! Lucas 1:19.» justo después de una pregunta (en los formatos con pregunta)
+                ln["respuesta"] = (fmt != "versiculos" and texto.startswith("¡") and i > 0
+                                   and "?" in lineas[i - 1]["texto"])
     if fmt in ("vf", "quiz", "completa") and not any(ln["respuesta"] for ln in lineas):
         avisos.append("No encuentro la frase que revela la respuesta (no habrá campanita ni cuenta atrás): "
                       "márcala con \"respuesta\": true")
     return {**g, "id": carpeta.name, "voz": lineas, "enlace": g.get("enlace") or ENLACES.get(fmt, "?reto"),
-            "cuenta": int(g.get("cuenta", 3))}, avisos
+            "cuenta": int(g.get("cuenta", 3)), "cuenta_fija": "cuenta" in g}, avisos
 
 
 def efectos(g: dict, lineas: list[dict], cortes: list[float], duracion: float) -> tuple[list[dict], list[dict]]:
     """(eventos de sonido, momentos de respuesta). Golpe en el 0; en cada respuesta, campanita en el momento en que se
-    revela (el cambio de escena justo antes de la frase, si lo hay a menos de 0,6 s) y, si antes hay un silencio de
-    pensar, un tic por segundo de la cuenta atrás."""
+    revela (el cambio de escena justo antes de la frase, si lo hay a menos de 0,6 s) y un tic por cada segundo de la
+    cuenta atrás que la precede. Si el guion fija "cuenta", los tics van siempre en esos segundos (el vídeo base enseña
+    los números ahí), aunque la voz siga hablando; si no, solo caben en el silencio antes de la respuesta."""
     eventos = [{"sonido": "golpe", "t": 0.0}]
     if g.get("efectos"):
         eventos += [{"sonido": e["sonido"], "t": float(e["t"])} for e in g["efectos"] if float(e["t"]) > 0]
@@ -132,14 +141,19 @@ def efectos(g: dict, lineas: list[dict], cortes: list[float], duracion: float) -
     for i, ln in enumerate(lineas):
         if not ln["respuesta"]:
             continue
-        revela = ln["inicio"]
+        revela = ln["t"]          # el segundo del guion: ahí se revela en pantalla (la voz puede llegar un poco tarde)
         antes = [c for c in cortes if revela - 0.6 <= c <= revela + 0.15]
         if antes:
             revela = max(antes)
         eventos.append({"sonido": "campanita", "t": round(revela, 3)})
         fin_anterior = lineas[i - 1]["inicio"] + lineas[i - 1]["dur"] if i else 0.0
         silencio = revela - fin_anterior
-        n = min(g["cuenta"], int(silencio - 0.1)) if silencio >= 1.1 else 0   # el 1.er tic, ≥0,1 s tras la voz
+        if g.get("cuenta_fija"):
+            n = g["cuenta"]
+        else:
+            n = min(g["cuenta"], int(silencio - 0.1)) if silencio >= 1.1 else 0   # el 1.er tic, ≥0,1 s tras la voz
+        anterior = respuestas[-1]["revela"] if respuestas else 0.0
+        n = max(min(n, int(revela - anterior - 1.0)), 0)       # nunca encima de la respuesta anterior
         for k in range(n, 0, -1):
             eventos.append({"sonido": "tic", "t": round(revela - k, 3)})
         respuestas.append({"frase": i + 1, "revela": round(revela, 3), "tics": n, "silencio_s": round(silencio, 2)})
