@@ -1,0 +1,50 @@
+{
+ "id": "n-quiz-magos",
+ "formato": "quiz",
+ "voz": [
+  {
+   "t": 0.0,
+   "texto": "Los magos de oriente. ¿Cuántas aciertas?"
+  },
+  {
+   "t": 3.0,
+   "texto": "¿Qué guió a los magos hasta el niño?"
+  },
+  {
+   "t": 9.2,
+   "texto": "¡Una estrella! Mateo 2:9."
+  },
+  {
+   "t": 13.0,
+   "texto": "¿Qué regalos le ofrecieron?"
+  },
+  {
+   "t": 19.2,
+   "texto": "¡Oro, incienso y mirra! Mateo 2:11."
+  },
+  {
+   "t": 23.0,
+   "texto": "¿Cómo supieron que no debían volver a Herodes?"
+  },
+  {
+   "t": 29.2,
+   "texto": "¡En sueños! Mateo 2:12."
+  },
+  {
+   "t": 32.8,
+   "texto": "¿Cuántas acertaste? Juega el Reto de Navidad en genesis.andresrendon.com"
+  }
+ ],
+ "cuenta": 3,
+ "escenas": [
+  2.6,
+  12.6,
+  22.6,
+  32.6
+ ],
+ "titulo": "👑 ¿Cuánto sabes de los magos de oriente? Quiz de Navidad #Biblia #Shorts",
+ "descripcion": "Respuestas:\n1️⃣ Una estrella (Mateo 2:9)\n2️⃣ Oro, incienso y mirra (Mateo 2:11)\n3️⃣ Por revelación en sueños (Mateo 2:12)\n\nJuega el Reto de Navidad en Lumbrera: cada día 5 preguntas sobre el nacimiento de Jesús. Una serie de Brote | Fe que Transforma.",
+ "comentario": "¿Cuántas acertaste: 1, 2 o 3? 🎄 Juega el Reto de Navidad de hoy gratis: https://genesis.andresrendon.com/?reto",
+ "publicar": "2026-12-09T13:00",
+ "enlace": "?reto"
+}

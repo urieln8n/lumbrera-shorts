@@ -1,0 +1,50 @@
+{
+ "id": "n-quiz-profecias",
+ "formato": "quiz",
+ "voz": [
+  {
+   "t": 0.0,
+   "texto": "Profecías de Navidad. ¿Cuántas aciertas?"
+  },
+  {
+   "t": 3.0,
+   "texto": "Según Isaías, ¿cómo se llamaría el hijo de la virgen?"
+  },
+  {
+   "t": 9.2,
+   "texto": "¡Emanuel! Isaías 7:14."
+  },
+  {
+   "t": 13.0,
+   "texto": "¿Cuál de estos nombres da Isaías 9:6 al niño?"
+  },
+  {
+   "t": 19.2,
+   "texto": "¡Príncipe de Paz! Isaías 9:6."
+  },
+  {
+   "t": 23.0,
+   "texto": "Según Gálatas 4:4, ¿cuándo envió Dios a su Hijo?"
+  },
+  {
+   "t": 29.2,
+   "texto": "¡Cuando vino el cumplimiento del tiempo! Gálatas 4:4."
+  },
+  {
+   "t": 32.8,
+   "texto": "¿Cuántas acertaste? Juega el Reto de Navidad en genesis.andresrendon.com"
+  }
+ ],
+ "cuenta": 3,
+ "escenas": [
+  2.6,
+  12.6,
+  22.6,
+  32.6
+ ],
+ "titulo": "📜 Profecías de Navidad: ¿cuántas aciertas? #Biblia #Shorts",
+ "descripcion": "Respuestas:\n1️⃣ Emanuel (Isaías 7:14)\n2️⃣ Príncipe de Paz (Isaías 9:6)\n3️⃣ «Cuando vino el cumplimiento del tiempo» (Gálatas 4:4)\n\nJuega el Reto de Navidad en Lumbrera: cada día 5 preguntas sobre el nacimiento de Jesús. Una serie de Brote | Fe que Transforma.",
+ "comentario": "¿Cuántas acertaste: 1, 2 o 3? 🎄 Juega el Reto de Navidad de hoy gratis: https://genesis.andresrendon.com/?reto",
+ "publicar": "2026-12-07T13:00",
+ "enlace": "?reto"
+}
