@@ -29,7 +29,7 @@ FORMATO = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
 CADENA_VOZ = "highpass=f=70,acompressor=threshold=-24dB:ratio=3:attack=6:release=120"
 DUCKING = "sidechaincompress=threshold=0.03:ratio=2.5:attack=30:release=450"
 # Ganancia lineal de cada efecto con la voz a -14 LUFS.
-GANANCIAS = {"golpe": 0.5, "tic": 0.3, "campanita": 0.32}
+GANANCIAS = {"golpe": 0.32, "tic": 0.36, "campanita": 0.5}
 
 
 class SonidoError(Exception):
