@@ -1,0 +1,14 @@
+{
+  "id": "prueba",
+  "formato": "vf",
+  "voz": [
+    {"t": 0.0, "texto": "¿Verdadero o falso? Al llegar a Egipto, los hermanos reconocieron enseguida a José."},
+    {"t": 5.5, "texto": "Piénsalo bien. Tienes tres segundos."},
+    {"t": 11.0, "texto": "¡Falso! José sí los reconoció, pero ellos a él no."},
+    {"t": 14.1, "texto": "Génesis 42:8: «José, pues, conoció a sus hermanos; pero ellos no le conocieron.»"},
+    {"t": 20.7, "texto": "¿Lo sabías? Juega gratis en genesis.andresrendon.com"}
+  ],
+  "titulo": "¿Los hermanos de José lo reconocieron en Egipto? 🤔 #Biblia",
+  "descripcion": "¡Falso! «José, pues, conoció a sus hermanos; pero ellos no le conocieron» (Génesis 42:8, Reina-Valera 1960). José los reconoció enseguida, pero ellos no sabían que aquel gobernador de Egipto era su hermano.",
+  "comentario": "¿Lo sabías o te pilló? 👇 Juega el reto de hoy gratis: https://genesis.andresrendon.com/?reto"
+}

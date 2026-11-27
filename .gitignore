@@ -1,0 +1,29 @@
+# Entornos y cachés
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Salidas y material generado (no van al repo: se regeneran)
+salida/
+data/
+muestras_voz/*
+!muestras_voz/.gitkeep
+biblioteca/musica/*.wav
+biblioteca/musica/*.mp3
+biblioteca/musica/*.flac
+
+# Vídeos y audio sueltos, por si acaso
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+
+# Modelos (se reutilizan desde su ruta: caché de Hugging Face, ACE-Step, Playwright)
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.bin

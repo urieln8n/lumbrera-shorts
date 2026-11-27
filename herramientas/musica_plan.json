@@ -1,0 +1,17 @@
+{
+  "_leeme": "Plan de fondos de ACE-Step para Lumbrera (se generan UNA vez con ./lumbrera.sh --musica). Prompts solo de estilo, instrumentales. Si cambias una pista, borra su .wav de musica/ y su entrada de musica/licencias.json.",
+  "pistas": [
+    {"archivo": "lumbrera-piano-01.wav", "estilo": "piano", "bpm": 72, "tonalidad": "C major", "semilla": 9101,
+     "prompt": "Instrumental, gentle solo grand piano, soft inspirational worship ballad, warm room reverb, slow and hopeful, peaceful, no vocals, no speech."},
+    {"archivo": "lumbrera-piano-02.wav", "estilo": "piano", "bpm": 68, "tonalidad": "G major", "semilla": 9102,
+     "prompt": "Instrumental, warm felt piano with soft string pad, cinematic inspirational, calm and hopeful, slow tempo, tender, no vocals, no speech."},
+    {"archivo": "lumbrera-pad-01.wav", "estilo": "pad", "bpm": 70, "tonalidad": "D major", "semilla": 9103,
+     "prompt": "Instrumental, ambient worship pad, warm synth swells, soft shimmering textures, sparse gentle piano notes, peaceful and uplifting, no drums, no vocals, no speech."},
+    {"archivo": "lumbrera-pad-02.wav", "estilo": "pad", "bpm": 76, "tonalidad": "A major", "semilla": 9104,
+     "prompt": "Instrumental, soft atmospheric pad with gentle fingerpicked acoustic guitar arpeggios, inspirational, serene and hopeful, no vocals, no speech."},
+    {"archivo": "lumbrera-gospel-01.wav", "estilo": "gospel", "bpm": 78, "tonalidad": "F major", "semilla": 9105,
+     "prompt": "Instrumental soft gospel, warm Rhodes electric piano, gentle Hammond organ pad, light brushed drums, soft bass, uplifting and peaceful, no vocals, no choir, no speech."},
+    {"archivo": "lumbrera-gospel-02.wav", "estilo": "gospel", "bpm": 84, "tonalidad": "Bb major", "semilla": 9106,
+     "prompt": "Instrumental smooth gospel soul, mellow piano chords, soft warm bass, light finger snaps, gentle and joyful, no vocals, no choir, no speech."}
+  ]
+}

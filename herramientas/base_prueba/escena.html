@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Vídeo base de PRUEBA (no es parte del pipeline: el base.mp4 de verdad llega ya hecho). Estilo del tema «fe» de la
+     app (chispa): noche + halo ámbar, tarjetas noche2 con borde #433a86, opciones con sombra sólida, cita en ámbar.
+     Deja libre la franja de los subtítulos (y 1380-1574). pintar(t) dibuja el fotograma del segundo t. -->
+<style>
+@font-face{font-family:'Baloo 2';font-weight:800;src:url('{{FUENTES}}/baloo-2-latin-800-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:600;src:url('{{FUENTES}}/nunito-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;src:url('{{FUENTES}}/nunito-latin-800-normal.woff2') format('woff2')}
+:root{--noche:#1B1640;--noche-b:#2A2163;--noche2:#241E52;--noche3:#332B6E;--borde:#433a86;--sombra:#120e2c;
+  --ambar:#F2C46B;--crema:#F4F1EA;--lila:#B9B2D9;--ok:#2EAF7D;--coral:#FF5A5F;--turquesa:#2EC4B6;--violeta:#8B5CF6;
+  --tit:'Baloo 2',Nunito,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--noche)}
+body{font-family:Nunito,sans-serif;color:var(--crema)}
+#lienzo{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(1100px 760px at 50% -6%,rgba(242,196,107,.24) 0%,transparent 62%),
+             radial-gradient(1000px 820px at -12% 108%,#3b2462 0%,transparent 58%),
+             linear-gradient(180deg,var(--noche) 0%,var(--noche-b) 100%)}
+canvas{position:absolute;inset:0}
+.abs{position:absolute}
+#halo{left:-160px;top:-80px;width:1400px;height:1400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,196,107,.15) 0%,rgba(242,196,107,.05) 38%,transparent 66%)}
+#marca{left:0;width:1080px;top:104px;display:flex;justify-content:center;align-items:center;gap:20px}
+#marca svg{width:78px;height:78px;filter:drop-shadow(0 6px 18px rgba(242,196,107,.35))}
+#marca b{font-family:var(--tit);font-weight:800;font-size:64px;line-height:1;color:var(--crema);padding-top:8px}
+#pill{left:0;width:1080px;top:222px;display:flex;justify-content:center}
+#pill span{font-weight:800;font-size:38px;letter-spacing:3px;text-transform:uppercase;color:var(--ambar);
+  padding:12px 34px 10px;border:3px solid rgba(242,196,107,.55);background:rgba(242,196,107,.12);border-radius:99px}
+.tarjeta{left:140px;width:800px;padding:56px 52px;border-radius:44px;background:rgba(36,30,82,.92);
+  border:3px solid var(--borde);box-shadow:0 22px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)}
+.tarjeta p{font-family:var(--tit);font-weight:800;line-height:1.13;text-align:center}
+.cuenta{left:450px;width:180px;height:180px}
+.cuenta svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.cuenta circle{fill:rgba(27,22,64,.9);stroke:var(--noche3);stroke-width:14}
+.cuenta circle.prog{fill:none;stroke:var(--ambar);stroke-linecap:round}
+.cuenta b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--tit);font-weight:800;font-size:96px;
+  line-height:1;padding-top:12px}
+.op{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:388px;height:236px;
+  border-radius:32px;background:var(--noche2);border:4px solid var(--borde);box-shadow:0 8px 0 var(--sombra)}
+.op .chip{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--c);
+  box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.op .chip svg{width:56px;height:56px}
+.op span{font-family:var(--tit);font-weight:800;font-size:62px;line-height:1}
+.op.bien{border-color:var(--ok);background:#1d4a45;box-shadow:0 8px 0 #12352f,0 0 60px rgba(46,175,125,.4)}
+.cita{left:140px;width:800px;padding:46px 52px 50px;border-radius:40px;
+  background:linear-gradient(135deg,rgba(242,196,107,.20),rgba(242,196,107,.06)),rgba(36,30,82,.94);
+  border:3px solid rgba(242,196,107,.6);box-shadow:0 22px 60px rgba(0,0,0,.38)}
+.cita .ref{font-family:var(--tit);font-weight:800;font-size:52px;line-height:1;letter-spacing:2px;text-transform:uppercase;
+  color:var(--ambar);display:flex;align-items:center;gap:16px}
+.cita .ref svg{width:48px;height:48px}
+.cita p{margin-top:26px;font-weight:800;line-height:1.3}
+.cita small{display:block;margin-top:22px;font-size:30px;font-weight:600;color:var(--lila)}
+.logo{left:330px;top:400px;width:420px;height:420px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 6px rgba(242,196,107,.35),0 0 140px rgba(242,196,107,.4)}
+.logo img{width:100%;height:100%}
+.ct{left:140px;width:800px;text-align:center}
+</style></head>
+<body><div id="lienzo"><canvas id="cielo" width="1080" height="1920"></canvas><div id="halo" class="abs"></div></div>
+<script>
+const D = {{DATOS}};
+const L = document.getElementById('lienzo');
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eOut = u => 1 - Math.pow(1 - clamp(u), 3);
+const back = u => { u = clamp(u); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+function el(tag, cls, html, padre = L) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; padre.appendChild(e); return e; }
+const LAMPARA = '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#F2C46B"/><path d="M16 6c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C11 12.5 13 10 16 6z" fill="#1B1640"/><path d="M9 22h14l-1.5 4h-11z" fill="#1B1640"/></svg>';
+const SI = '<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NO = '<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>';
+const LIBRO = '<svg viewBox="0 0 24 24"><path d="M3.5 5.2C3.5 4.5 4 4 4.7 4H11v15.5H4.7c-.7 0-1.2.5-1.2 1.2zM20.5 5.2c0-.7-.5-1.2-1.2-1.2H13v15.5h6.3c.7 0 1.2.5 1.2 1.2z" fill="#F2C46B"/></svg>';
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+// Cielo con estrellas (posiciones fijas por semilla) y motas de luz que suben despacio
+function prng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const r = prng(119105);
+const ESTRELLAS = Array.from({ length: 110 }, () => ({ x: r() * 1080, y: r() * 1920, s: 0.8 + r() * 2.2, f: 0.4 + r() * 1.4, p: r() * 6.28 }));
+const MOTAS = Array.from({ length: 22 }, () => ({ x: r() * 1080, y: r() * 1920, s: 2 + r() * 3, v: 14 + r() * 26, p: r() * 6.28 }));
+const ctx = document.getElementById('cielo').getContext('2d');
+function cielo(t) {
+  ctx.clearRect(0, 0, 1080, 1920);
+  for (const e of ESTRELLAS) { ctx.globalAlpha = 0.25 + 0.55 * Math.pow(Math.sin(t * e.f + e.p), 2); ctx.fillStyle = '#F4F1EA'; ctx.beginPath(); ctx.arc(e.x, e.y, e.s, 0, 6.283); ctx.fill(); }
+  for (const m of MOTAS) { const y = ((m.y - t * m.v) % 1920 + 1920) % 1920; ctx.globalAlpha = 0.18 + 0.2 * Math.sin(t * 1.3 + m.p); ctx.fillStyle = '#F2C46B'; ctx.beginPath(); ctx.arc(m.x + 12 * Math.sin(t * 0.6 + m.p), y, m.s, 0, 6.283); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+
+let marca, pill, ESC;
+const ajustar = (caja, p, tamanos, maxAlto) => { for (const t of tamanos) { p.style.fontSize = t + 'px'; if (caja.offsetHeight <= maxAlto) return t; } return tamanos.at(-1); };
+const FONDO = 1330;   // nada del vídeo base por debajo: ahí van los subtítulos
+
+function opcionesVF(padre, top) {
+  return ['Verdadero', 'Falso'].map((txt, i) => {
+    const o = el('div', 'abs op', `<div class="chip">${i ? NO : SI}</div><span>${txt}</span>`, padre);
+    o.style.setProperty('--c', i ? 'var(--coral)' : 'var(--turquesa)');
+    o.style.left = (140 + i * 412) + 'px'; o.style.top = top + 'px'; return o;
+  });
+}
+
+window.iniciar = async () => {
+  await Promise.all(["800 100px 'Baloo 2'", "800 60px Nunito", "600 30px Nunito"].map(f => document.fonts.load(f)));
+  await document.fonts.ready;
+  await new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = D.logo; });
+  marca = el('div', 'abs', `${LAMPARA}<b>Lumbrera</b>`); marca.id = 'marca';
+  pill = el('div', 'abs', `<span>${esc(D.etiqueta)}</span>`); pill.id = 'pill';
+  ESC = D.escenas.map(e => {
+  const g = el('div', 'abs'); g.style.inset = '0'; g.style.opacity = 0; const o = { e, g };
+  if (e.tipo === 'pregunta' || e.tipo === 'opciones') {
+    o.card = el('div', 'abs tarjeta', `<p>${esc(e.texto)}</p>`, g); o.card.style.top = '340px';
+    const p = o.card.querySelector('p');
+    if (e.tipo === 'pregunta') ajustar(o.card, p, [100, 94, 88, 82, 76, 70], FONDO - 340 - 40);
+    else {
+      ajustar(o.card, p, [62, 58, 54, 50, 46], 380);
+      o.ring = el('div', 'abs cuenta', `<svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="78"/><circle class="prog" cx="90" cy="90" r="78" stroke-width="14"/></svg><b>?</b>`, g);
+      o.ring.style.top = (340 + o.card.offsetHeight + 46) + 'px';
+      o.ops = opcionesVF(g, 340 + o.card.offsetHeight + 46 + 180 + 50);
+    }
+  } else if (e.tipo === 'respuesta') {
+    o.ok = el('div', 'abs op bien', `<div class="chip" style="--c:var(--ok)">${SI}</div><span>${esc(e.opciones[e.correcta])}</span>`, g);
+    o.ok.style.left = '346px'; o.ok.style.top = '340px';
+    o.cita = el('div', 'abs cita', `<div class="ref">${esc(e.ref)}</div><p>«${esc(e.texto)}»</p><small>Reina-Valera 1960</small>`, g);
+    o.cita.style.top = (340 + 236 + 56) + 'px';
+    ajustar(o.cita, o.cita.querySelector('p'), [60, 56, 52, 48, 44], FONDO - (340 + 236 + 56));
+  } else if (e.tipo === 'cierre') {
+    o.logo = el('div', 'abs logo', `<img src="${D.logo}">`, g);
+    o.t1 = el('div', 'abs ct', 'Juega gratis:', g); Object.assign(o.t1.style, { top: '900px', font: "800 88px 'Baloo 2'", color: 'var(--crema)' });
+    o.t2 = el('div', 'abs ct', esc(D.web), g); Object.assign(o.t2.style, { top: '1010px', font: "800 64px 'Baloo 2'", color: 'var(--ambar)' });
+    o.t3 = el('div', 'abs ct', 'Aprende la Biblia jugando', g); Object.assign(o.t3.style, { top: '1120px', font: "italic 700 46px Nunito", color: 'var(--lila)' });
+  }
+  return o;
+  });
+  return document.fonts.check("800 100px 'Baloo 2'");
+};
+
+function pintar(t) {
+  cielo(t);
+  document.getElementById('halo').style.opacity = 0.75 + 0.25 * Math.sin(t * 0.9);
+  let i = ESC.findIndex(o => t >= o.e.desde && t < o.e.hasta); if (i < 0) i = ESC.length - 1;
+  ESC.forEach((o, k) => o.g.style.opacity = k === i ? 1 : 0);
+  const o = ESC[i], e = o.e, u = t - e.desde;
+  const enCierre = e.tipo === 'cierre';
+  marca.style.opacity = pill.style.opacity = enCierre ? 0 : 1;
+  if (e.tipo === 'pregunta') {
+    // fotograma 0: la pregunta ya se ve entera (solo un leve asentamiento de escala)
+    o.card.style.transform = `scale(${0.965 + 0.035 * eOut(u / 0.35)})`;
+  } else if (e.tipo === 'opciones') {
+    o.ops.forEach((op, k) => { const v = (u - 0.15 - k * 0.12) / 0.4; op.style.opacity = clamp(v * 3); op.style.transform = `scale(${0.6 + 0.4 * back(v)})`; });
+    o.ring.style.opacity = clamp((u - 0.1) / 0.25);
+    const resta = e.hasta - t, cuenta = e.cuenta || 3, prog = o.ring.querySelector('.prog'), b = o.ring.querySelector('b'), C = 2 * Math.PI * 78;
+    prog.style.strokeDasharray = C;
+    if (resta > cuenta) { prog.style.strokeDashoffset = 0; b.textContent = '?'; b.style.transform = `scale(${1 + 0.06 * Math.sin(t * 5)})`; }
+    else { const n = Math.ceil(resta - 1e-6), dentro = n - resta; prog.style.strokeDashoffset = C * (1 - resta / cuenta); b.textContent = n; b.style.transform = `scale(${1 + 0.3 * (1 - eOut(dentro / 0.3))})`; b.style.color = n === 1 ? 'var(--ambar)' : 'var(--crema)'; }
+  } else if (e.tipo === 'respuesta') {
+    o.ok.style.transform = `scale(${0.7 + 0.3 * back(u / 0.45)})`; o.ok.style.opacity = clamp(u / 0.12);
+    const v = eOut((u - 0.45) / 0.5); o.cita.style.opacity = v; o.cita.style.transform = `translateY(${70 * (1 - v)}px)`;
+  } else if (enCierre) {
+    o.logo.style.transform = `scale(${0.55 + 0.45 * back(u / 0.55)})`; o.logo.style.opacity = clamp(u / 0.15);
+    [o.t1, o.t2, o.t3].forEach((x, k) => { const v = eOut((u - 0.35 - k * 0.15) / 0.4); x.style.opacity = v; x.style.transform = `translateY(${40 * (1 - v)}px)`; });
+  }
+}
+window.pintar = pintar;
+</script></body></html>

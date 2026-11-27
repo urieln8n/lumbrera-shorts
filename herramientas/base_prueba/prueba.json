@@ -1,0 +1,13 @@
+{
+  "_leeme": "Escenas del vídeo base de PRUEBA (entrada/prueba/base.mp4). Pregunta sacada de la app (genesis.json, id genesis-5-2-10).",
+  "etiqueta": "¿Verdadero o falso?",
+  "escenas": [
+    {"tipo": "pregunta", "desde": 0.0, "hasta": 5.4,
+     "texto": "Al llegar a Egipto, los hermanos reconocieron enseguida a José."},
+    {"tipo": "opciones", "desde": 5.4, "hasta": 10.9, "cuenta": 3,
+     "texto": "Al llegar a Egipto, los hermanos reconocieron enseguida a José."},
+    {"tipo": "respuesta", "desde": 10.9, "hasta": 21.7, "opciones": ["Verdadero", "Falso"], "correcta": 1,
+     "ref": "Génesis 42:8", "texto": "José, pues, conoció a sus hermanos; pero ellos no le conocieron."},
+    {"tipo": "cierre", "desde": 21.7, "hasta": 24.8}
+  ]
+}

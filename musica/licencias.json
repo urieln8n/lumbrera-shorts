@@ -1,0 +1,3 @@
+{
+  "_leeme": "Solo se usan las pistas de musica/ que estén aquí, con su licencia. Para añadir una de la Biblioteca de Audio de YouTube: copia el archivo a musica/ y añade una entrada con su nombre exacto, p. ej. \"Pista.mp3\": {\"licencia\": \"Biblioteca de Audio de YouTube (sin atribución)\", \"autor\": \"…\", \"origen\": \"https://studio.youtube.com → Biblioteca de audio\"}. Si la pista pide atribución, ponla en \"atribucion\" y añádela a la descripción del vídeo."
+}

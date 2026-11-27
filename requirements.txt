@@ -1,0 +1,14 @@
+# Lumbrera Shorts · Python 3.12 (Kokoro no admite 3.13+)
+# torch solo CPU: Kokoro y el montaje no usan la GPU (la GPU solo la usa ACE-Step, con su propio entorno).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+kokoro==0.9.4
+misaki==0.9.4
+soundfile==0.14.0
+numpy==2.5.5
+num2words==0.5.14
+playwright==1.65.2
+fonttools==4.68.0
+pillow==13.0.0
+python-dotenv==1.2.4
+brotli==1.2.1            # solo para convertir las fuentes woff2 de la app a ttf (libass)
