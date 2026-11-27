@@ -1,3 +1,39 @@
 {
-  "_leeme": "Solo se usan las pistas de musica/ que estén aquí, con su licencia. Para añadir una de la Biblioteca de Audio de YouTube: copia el archivo a musica/ y añade una entrada con su nombre exacto, p. ej. \"Pista.mp3\": {\"licencia\": \"Biblioteca de Audio de YouTube (sin atribución)\", \"autor\": \"…\", \"origen\": \"https://studio.youtube.com → Biblioteca de audio\"}. Si la pista pide atribución, ponla en \"atribucion\" y añádela a la descripción del vídeo."
+  "_leeme": "Solo se usan las pistas de musica/ que estén aquí, con su licencia. Para añadir una de la Biblioteca de Audio de YouTube: copia el archivo a musica/ y añade una entrada con su nombre exacto, p. ej. \"Pista.mp3\": {\"licencia\": \"Biblioteca de Audio de YouTube (sin atribución)\", \"autor\": \"…\", \"origen\": \"https://studio.youtube.com → Biblioteca de audio\"}. Si la pista pide atribución, ponla en \"atribucion\" y añádela a la descripción del vídeo.",
+  "lumbrera-piano-01.wav": {
+    "licencia": "ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado)",
+    "autor": "Generada en local con ACE-Step 1.5 Turbo",
+    "estilo": "piano",
+    "origen": "acestep-v15-turbo, 8 pasos, sin LM, semilla 9101, 72 BPM, C major, 60 s. Prompt: Instrumental, gentle solo grand piano, soft inspirational worship ballad, warm room reverb, slow and hopeful, peaceful, no vocals, no speech."
+  },
+  "lumbrera-piano-02.wav": {
+    "licencia": "ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado)",
+    "autor": "Generada en local con ACE-Step 1.5 Turbo",
+    "estilo": "piano",
+    "origen": "acestep-v15-turbo, 8 pasos, sin LM, semilla 9102, 68 BPM, G major, 60 s. Prompt: Instrumental, warm felt piano with soft string pad, cinematic inspirational, calm and hopeful, slow tempo, tender, no vocals, no speech."
+  },
+  "lumbrera-pad-01.wav": {
+    "licencia": "ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado)",
+    "autor": "Generada en local con ACE-Step 1.5 Turbo",
+    "estilo": "pad",
+    "origen": "acestep-v15-turbo, 8 pasos, sin LM, semilla 9103, 70 BPM, D major, 60 s. Prompt: Instrumental, ambient worship pad, warm synth swells, soft shimmering textures, sparse gentle piano notes, peaceful and uplifting, no drums, no vocals, no speech."
+  },
+  "lumbrera-pad-02.wav": {
+    "licencia": "ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado)",
+    "autor": "Generada en local con ACE-Step 1.5 Turbo",
+    "estilo": "pad",
+    "origen": "acestep-v15-turbo, 8 pasos, sin LM, semilla 9104, 76 BPM, A major, 60 s. Prompt: Instrumental, soft atmospheric pad with gentle fingerpicked acoustic guitar arpeggios, inspirational, serene and hopeful, no vocals, no speech."
+  },
+  "lumbrera-gospel-01.wav": {
+    "licencia": "ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado)",
+    "autor": "Generada en local con ACE-Step 1.5 Turbo",
+    "estilo": "gospel",
+    "origen": "acestep-v15-turbo, 8 pasos, sin LM, semilla 9105, 78 BPM, F major, 60 s. Prompt: Instrumental soft gospel, warm Rhodes electric piano, gentle Hammond organ pad, light brushed drums, soft bass, uplifting and peaceful, no vocals, no choir, no speech."
+  },
+  "lumbrera-gospel-02.wav": {
+    "licencia": "ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado)",
+    "autor": "Generada en local con ACE-Step 1.5 Turbo",
+    "estilo": "gospel",
+    "origen": "acestep-v15-turbo, 8 pasos, sin LM, semilla 9106, 84 BPM, Bb major, 60 s. Prompt: Instrumental smooth gospel soul, mellow piano chords, soft warm bass, light finger snaps, gentle and joyful, no vocals, no choir, no speech."
+  }
 }

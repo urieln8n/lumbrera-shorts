@@ -28,6 +28,9 @@ TOLERANCIA = 0.15
 FORMATO = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
 CADENA_VOZ = "highpass=f=70,acompressor=threshold=-24dB:ratio=3:attack=6:release=120"
 DUCKING = "sidechaincompress=threshold=0.03:ratio=2.5:attack=30:release=450"
+# Nivelador lento de la música (ventana de ~4 s): algunas pistas de ACE-Step empiezan bajas y suben 10 dB a mitad;
+# así la música queda siempre a la misma distancia bajo la voz, sin bombeo.
+NIVELADOR_MUSICA = "dynaudnorm=f=250:g=15:p=0.9:m=10:r=0.2"
 # Ganancia lineal de cada efecto con la voz a -14 LUFS.
 GANANCIAS = {"golpe": 0.32, "tic": 0.36, "campanita": 0.5}
 
@@ -102,11 +105,11 @@ def mezclar(voz: Path, eventos: list[dict], duracion: float, carpeta: Path, musi
     informe: dict = {"voz_lufs": round(voz_i, 1), "efectos": []}
 
     if musica:
-        mus_i, _ = medir(musica, segundos=duracion, bucle=True)
+        mus_i, _ = medir(musica, NIVELADOR_MUSICA, segundos=duracion, bucle=True)
         g = voz_i - MUSICA_BAJO_VOZ - mus_i
         fuera = max(duracion - 1.8, 0)
         entradas += ["-stream_loop", "-1", "-i", musica]
-        filtros.append(f"[1:a]{FORMATO},atrim=0:{duracion:.3f},volume={g:.2f}dB,afade=t=in:d=0.3,"
+        filtros.append(f"[1:a]{FORMATO},atrim=0:{duracion:.3f},{NIVELADOR_MUSICA},volume={g:.2f}dB,afade=t=in:d=0.3,"
                        f"afade=t=out:st={fuera:.3f}:d=1.8[mus]")
         filtros.append(f"[mus][clave]{DUCKING},asplit[musd][musstem]")
         mezcla.append("[musd]")
