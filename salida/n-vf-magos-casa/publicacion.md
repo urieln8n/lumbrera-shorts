@@ -1,0 +1,54 @@
+# ¿Los magos encontraron a Jesús en el pesebre? 🤔 Verdadero o falso #Biblia #Shorts
+
+Serie **Lumbrera** en el canal **Brote | Fe que Transforma** (@brotedelaraiz) · lista «Lumbrera · Aprende la Biblia».
+
+| | |
+|---|---|
+| Publicar | miércoles 02-12-2026 a las 13:00 · **solo con el visto bueno de Andrés** |
+| Vídeo | `salida/n-vf-magos-casa/final.mp4` · 1080x1920 · 30 fps · 17,4 s |
+| Audio | −14,1 LUFS · pico real −1,7 dBTP (máximo −1,0) |
+| Voz | Kokoro `ef_dora` |
+| Música | lumbrera-piano-02.wav · ACE-Step 1.5 (MIT; la ficha del modelo permite uso comercial del audio generado) |
+| Audiencia | No, no es contenido creado para niños |
+| Subtítulos para YouTube | `salida/n-vf-magos-casa/subtitulos.srt` |
+
+## Título
+
+```
+¿Los magos encontraron a Jesús en el pesebre? 🤔 Verdadero o falso #Biblia #Shorts
+```
+
+## Descripción
+
+```
+❌ ¡Falso! «Y al entrar en la casa, vieron al niño con su madre María, y postrándose, lo adoraron» (Mateo 2:11, Reina-Valera 1960).
+
+¿Acertaste? Juega el Reto de Navidad en Lumbrera: cada día 5 preguntas sobre el nacimiento de Jesús. Una serie de Brote | Fe que Transforma.
+
+▶ Juega gratis y sin registro: https://genesis.andresrendon.com/?reto
+
+#Biblia #PreguntasBíblicas #ReinaValera #Shorts
+```
+
+## Comentario fijado
+
+```
+¿Lo sabías o te sorprendió? 👇 Juega el Reto de Navidad de hoy gratis: https://genesis.andresrendon.com/?reto
+```
+
+## Voz
+
+- 0,00 s · ¿Verdadero o falso? Los magos encontraron al niño Jesús en un pesebre, junto a los pastores.
+- 7,60 s · ¡Falso! Lo encontraron en una casa, con María su madre. Mateo 2:11. *(respuesta)*
+- 12,80 s · ¿Acertaste? Juega el Reto de Navidad en genesis.andresrendon.com
+
+## Antes de subir
+
+- [ ] Comprobar en YouTube Studio que el canal activo es **Brote** (youtube.com/channel_switcher)
+- [ ] Citas de la Reina-Valera 1960 comprobadas, con libro, capítulo y versículo, solo fragmentos cortos
+- [ ] Visto en el móvil: subtítulos legibles y nada tapado por los botones de YouTube
+- [ ] Visto bueno de Andrés → subir o programar dentro de la lista «Lumbrera · Aprende la Biblia»
+
+## Avisos del montaje
+
+- El vídeo base trae sonido: se ignora (solo cuenta la voz, la música y los efectos)

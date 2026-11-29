@@ -1,0 +1,970 @@
+{
+ "vf-magos": {
+  "etiqueta": "¿Verdadero o falso?",
+  "escenas": [
+   {
+    "tipo": "vf",
+    "q": "Los magos volvieron a Herodes para decirle dónde estaba el niño.",
+    "v": false,
+    "ref": "Mateo 2:12",
+    "exp": "Avisados en sueños, regresaron a su tierra por otro camino.",
+    "piensa": 5
+   }
+  ],
+  "cierre": "¿Acertaste? Hay cientos de preguntas más",
+  "url": "genesis.andresrendon.com"
+ },
+ "tema-ansiedad": {
+  "etiqueta": "Lo que dice la Biblia sobre…",
+  "intro": {
+   "titulo": "La ansiedad",
+   "icono": "🌿",
+   "sub": "3 versículos para cuando todo se mueve"
+  },
+  "escenas": [
+   {
+    "tipo": "verso",
+    "n": 1,
+    "texto": "«Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios…»",
+    "ref": "Filipenses 4:6"
+   },
+   {
+    "tipo": "verso",
+    "n": 2,
+    "texto": "«Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar»",
+    "ref": "Mateo 11:28"
+   },
+   {
+    "tipo": "verso",
+    "n": 3,
+    "texto": "«La paz os dejo, mi paz os doy… No se turbe vuestro corazón, ni tenga miedo»",
+    "ref": "Juan 14:27"
+   }
+  ],
+  "cierre": "Aprende más sobre la ansiedad, la familia, el perdón…",
+  "url": "genesis.andresrendon.com/?temas"
+ },
+ "quiz-genesis": {
+  "etiqueta": "Quiz de Génesis",
+  "intro": {
+   "titulo": "¿Cuántas aciertas?",
+   "icono": "📖",
+   "sub": "3 preguntas de Génesis"
+  },
+  "escenas": [
+   {
+    "tipo": "op",
+    "n": 1,
+    "q": "¿Qué creó Dios el primer día?",
+    "ops": [
+     "El sol",
+     "La luz",
+     "Los animales",
+     "El ser humano"
+    ],
+    "ok": 1,
+    "ref": "Génesis 1:3-5",
+    "piensa": 4
+   },
+   {
+    "tipo": "op",
+    "n": 2,
+    "q": "¿Quién puso nombre a los animales?",
+    "ops": [
+     "Noé",
+     "Eva",
+     "Adán",
+     "Set"
+    ],
+    "ok": 2,
+    "ref": "Génesis 2:19-20",
+    "piensa": 4
+   },
+   {
+    "tipo": "op",
+    "n": 3,
+    "q": "¿Qué día creó Dios al ser humano?",
+    "ops": [
+     "El sexto",
+     "El quinto",
+     "El séptimo",
+     "El tercero"
+    ],
+    "ok": 0,
+    "ref": "Génesis 1:26-31",
+    "piensa": 4
+   }
+  ],
+  "cierre": "¿Cuántas acertaste? Juega el reto de hoy",
+  "url": "genesis.andresrendon.com/?reto"
+ },
+ "quiz-navidad": {
+  "etiqueta": "Quiz de Navidad",
+  "intro": {
+   "titulo": "¿Cuánto sabes de la Navidad?",
+   "icono": "⭐",
+   "sub": "3 preguntas de la Biblia"
+  },
+  "escenas": [
+   {
+    "tipo": "op",
+    "n": 1,
+    "q": "¿En qué ciudad nació Jesús?",
+    "ops": [
+     "En Nazaret",
+     "En Belén de Judea",
+     "En Jerusalén",
+     "En Capernaum"
+    ],
+    "ok": 1,
+    "ref": "Mateo 2:1",
+    "piensa": 4
+   },
+   {
+    "tipo": "op",
+    "n": 2,
+    "q": "¿Dónde acostaron al niño Jesús?",
+    "ops": [
+     "En el templo",
+     "En una cuna del mesón",
+     "En un pesebre",
+     "En una barca"
+    ],
+    "ok": 2,
+    "ref": "Lucas 2:7",
+    "piensa": 4
+   },
+   {
+    "tipo": "op",
+    "n": 3,
+    "q": "¿Qué regalos ofrecieron los magos?",
+    "ops": [
+     "Oro, incienso y mirra",
+     "Plata, pan y vino",
+     "Corderos y palomas",
+     "Joyas y vestidos"
+    ],
+    "ok": 0,
+    "ref": "Mateo 2:11",
+    "piensa": 4
+   }
+  ],
+  "cierre": "¿Cuántas acertaste? Juega el reto de hoy",
+  "url": "genesis.andresrendon.com/?reto"
+ },
+ "vf-orar": {
+  "etiqueta": "¿Verdadero o falso?",
+  "escenas": [
+   {
+    "tipo": "vf",
+    "q": "Jesús enseñó a orar con muchas palabras, como hacen los gentiles.",
+    "v": false,
+    "ref": "Mateo 6:7",
+    "exp": "Dijo que no usemos vanas repeticiones, porque el Padre sabe lo que necesitamos.",
+    "piensa": 5
+   }
+  ],
+  "cierre": "¿Acertaste? Hay cientos de preguntas más",
+  "url": "genesis.andresrendon.com"
+ },
+ "completa-instruye": {
+  "etiqueta": "Completa el versículo",
+  "escenas": [
+   {
+    "tipo": "op",
+    "q": "«Instruye al niño en su ___, y aun cuando fuere viejo no se apartará de él»",
+    "ops": [
+     "fe",
+     "camino",
+     "casa",
+     "ley"
+    ],
+    "ok": 1,
+    "ref": "Proverbios 22:6",
+    "piensa": 5
+   }
+  ],
+  "cierre": "¿Lo sabías? Aprende más sobre la familia",
+  "url": "genesis.andresrendon.com/?temas"
+ },
+ "tema-familia": {
+  "etiqueta": "Lo que dice la Biblia sobre…",
+  "intro": {
+   "titulo": "La familia",
+   "icono": "🏡",
+   "sub": "3 versículos para tu casa"
+  },
+  "escenas": [
+   {
+    "tipo": "verso",
+    "n": 1,
+    "texto": "«Pero yo y mi casa serviremos a Jehová»",
+    "ref": "Josué 24:15"
+   },
+   {
+    "tipo": "verso",
+    "n": 2,
+    "texto": "«He aquí, herencia de Jehová son los hijos; cosa de estima el fruto del vientre»",
+    "ref": "Salmos 127:3"
+   },
+   {
+    "tipo": "verso",
+    "n": 3,
+    "texto": "«Tu pueblo será mi pueblo, y tu Dios mi Dios»",
+    "ref": "Rut 1:16"
+   }
+  ],
+  "cierre": "Aprende más sobre la familia, el perdón, la oración…",
+  "url": "genesis.andresrendon.com/?temas"
+ },
+ "vf-jose": {
+  "etiqueta": "¿Verdadero o falso?",
+  "escenas": [
+   {
+    "tipo": "vf",
+    "q": "Al llegar a Egipto, los hermanos reconocieron enseguida a José.",
+    "v": false,
+    "ref": "Génesis 42:8",
+    "exp": "José los reconoció a ellos, pero ellos no le reconocieron.",
+    "piensa": 5
+   }
+  ],
+  "cierre": "¿Acertaste? Hay cientos de preguntas más",
+  "url": "genesis.andresrendon.com"
+ },
+ "quiz-moises": {
+  "etiqueta": "Quiz de Éxodo",
+  "intro": {
+   "titulo": "¿Cuánto sabes de Moisés?",
+   "icono": "🌊",
+   "sub": "3 preguntas de Éxodo"
+  },
+  "escenas": [
+   {
+    "tipo": "op",
+    "n": 1,
+    "q": "¿Dónde pusieron al pequeño Moisés en el río?",
+    "ops": [
+     "En una barca de pescadores",
+     "En una arquilla de juncos",
+     "En un cántaro de barro",
+     "En una cueva"
+    ],
+    "ok": 1,
+    "ref": "Éxodo 2:3",
+    "piensa": 4
+   },
+   {
+    "tipo": "op",
+    "n": 2,
+    "q": "¿Quién encontró al niño en el río?",
+    "ops": [
+     "La hija de Faraón",
+     "La mujer de Faraón",
+     "Una partera hebrea",
+     "Una sierva de Madián"
+    ],
+    "ok": 0,
+    "ref": "Éxodo 2:5",
+    "piensa": 4
+   },
+   {
+    "tipo": "op",
+    "n": 3,
+    "q": "¿A qué tierra huyó Moisés?",
+    "ops": [
+     "Canaán",
+     "Edom",
+     "Babilonia",
+     "Madián"
+    ],
+    "ok": 3,
+    "ref": "Éxodo 2:15",
+    "piensa": 4
+   }
+  ],
+  "cierre": "¿Cuántas acertaste? Juega el reto de hoy",
+  "url": "genesis.andresrendon.com/?reto"
+ },
+ "tema-perdon": {
+  "etiqueta": "Lo que dice la Biblia sobre…",
+  "intro": {
+   "titulo": "El perdón",
+   "icono": "🕊️",
+   "sub": "3 versículos para soltar la carga"
+  },
+  "escenas": [
+   {
+    "tipo": "verso",
+    "n": 1,
+    "texto": "«Sed benignos unos con otros, misericordiosos, perdonándoos unos a otros, como Dios también os perdonó a vosotros en Cristo»",
+    "ref": "Efesios 4:32"
+   },
+   {
+    "tipo": "verso",
+    "n": 2,
+    "texto": "«Soportándoos unos a otros, y perdonándoos unos a otros si alguno tuviere queja contra otro»",
+    "ref": "Colosenses 3:13"
+   },
+   {
+    "tipo": "verso",
+    "n": 3,
+    "texto": "«Y perdónanos nuestras deudas, como también nosotros perdonamos a nuestros deudores»",
+    "ref": "Mateo 6:12"
+   }
+  ],
+  "cierre": "Aprende más sobre el perdón, la familia, la fe…",
+  "url": "genesis.andresrendon.com/?temas"
+ },
+ "completa-fe": {
+  "etiqueta": "Completa el versículo",
+  "escenas": [
+   {
+    "tipo": "op",
+    "q": "«Pero sin ___ es imposible agradar a Dios»",
+    "ops": [
+     "obras",
+     "ofrendas",
+     "fe",
+     "templo"
+    ],
+    "ok": 2,
+    "ref": "Hebreos 11:6",
+    "piensa": 5
+   }
+  ],
+  "cierre": "¿Lo sabías? Aprende más sobre la fe",
+  "url": "genesis.andresrendon.com/?temas"
+ },
+ "vf-mateo": {
+  "etiqueta": "¿Verdadero o falso?",
+  "escenas": [
+   {
+    "tipo": "vf",
+    "q": "Cuando Jesús llamó a Mateo, este siguió con su trabajo.",
+    "v": false,
+    "ref": "Mateo 9:9",
+    "exp": "Se levantó y le siguió.",
+    "piensa": 5
+   }
+  ],
+  "cierre": "¿Acertaste? Hay cientos de preguntas más",
+  "url": "genesis.andresrendon.com"
+ },
+ "quiz-cana": {
+  "etiqueta": "Quiz de Juan",
+  "intro": {
+   "titulo": "La boda de Caná",
+   "icono": "🍷",
+   "sub": "3 preguntas de Juan 2"
+  },
+  "escenas": [
+   {
+    "tipo": "op",
+    "n": 1,
+    "q": "¿Qué faltó en aquella boda?",
+    "ops": [
+     "El pan",
+     "El vino",
+     "El agua",
+     "La comida"
+    ],
+    "ok": 1,
+    "ref": "Juan 2:3",
+    "piensa": 4
+   },
+   {
+    "tipo": "op",
+    "n": 2,
+    "q": "¿Qué dijo la madre de Jesús a los que servían?",
+    "ops": [
+     "«Id a comprar más»",
+     "«Esperad un poco»",
+     "«Haced todo lo que os dijere»",
+     "«Pedidlo a los novios»"
+    ],
+    "ok": 2,
+    "ref": "Juan 2:5",
+    "piensa": 4
+   },
+   {
+    "tipo": "op",
+    "n": 3,
+    "q": "¿Cuántas tinajas de piedra para agua había?",
+    "ops": [
+     "Seis",
+     "Doce",
+     "Tres",
+     "Siete"
+    ],
+    "ok": 0,
+    "ref": "Juan 2:6",
+    "piensa": 4
+   }
+  ],
+  "cierre": "¿Cuántas acertaste? Juega el reto de hoy",
+  "url": "genesis.andresrendon.com/?reto"
+ },
+ "tema-oracion": {
+  "etiqueta": "Lo que dice la Biblia sobre…",
+  "intro": {
+   "titulo": "La oración",
+   "icono": "🙏",
+   "sub": "3 versículos para orar más"
+  },
+  "escenas": [
+   {
+    "tipo": "verso",
+    "n": 1,
+    "texto": "«Orad sin cesar»",
+    "ref": "1 Tesalonicenses 5:17"
+   },
+   {
+    "tipo": "verso",
+    "n": 2,
+    "texto": "«Pedid, y se os dará; buscad, y hallaréis; llamad, y se os abrirá»",
+    "ref": "Mateo 7:7"
+   },
+   {
+    "tipo": "verso",
+    "n": 3,
+    "texto": "«La oración eficaz del justo puede mucho»",
+    "ref": "Santiago 5:16"
+   }
+  ],
+  "cierre": "Aprende más sobre la oración, la fe, el perdón…",
+  "url": "genesis.andresrendon.com/?temas"
+ },
+ "v-parteras": {
+  "etiqueta": "¿Verdadero o falso?",
+  "escenas": [
+   {
+    "tipo": "vf",
+    "q": "Las parteras hebreas obedecieron a Faraón y mataron a los niños varones.",
+    "v": false,
+    "ref": "Éxodo 1:17",
+    "exp": "Temieron a Dios y dejaron vivir a los niños.",
+    "piensa": 7,
+    "resp": 5
+   }
+  ],
+  "cierre": "¿Acertaste? Hay cientos de preguntas más",
+  "url": "genesis.andresrendon.com"
+ },
+ "v-fe": {
+  "etiqueta": "Lo que dice la Biblia sobre…",
+  "intro": {
+   "titulo": "La fe",
+   "icono": "🔥",
+   "sub": "3 versículos para creer"
+  },
+  "escenas": [
+   {
+    "tipo": "verso",
+    "n": 1,
+    "texto": "«Es, pues, la fe la certeza de lo que se espera, la convicción de lo que no se ve»",
+    "ref": "Hebreos 11:1",
+    "dur": 7
+   },
+   {
+    "tipo": "verso",
+    "n": 2,
+    "texto": "«Así que la fe es por el oír, y el oír, por la palabra de Dios»",
+    "ref": "Romanos 10:17",
+    "dur": 7
+   },
+   {
+    "tipo": "verso",
+    "n": 3,
+    "texto": "«Mas el justo por la fe vivirá»",
+    "ref": "Romanos 1:17",
+    "dur": 6
+   }
+  ],
+  "cierre": "Aprende más sobre la fe, la oración, el perdón…",
+  "url": "genesis.andresrendon.com/?temas"
+ },
+ "v-quiz-lucas1": {
+  "etiqueta": "Quiz de Navidad",
+  "intro": {
+   "titulo": "Antes de Belén",
+   "icono": "✨",
+   "sub": "3 preguntas de Lucas 1 y 2"
+  },
+  "escenas": [
+   {
+    "tipo": "op",
+    "n": 1,
+    "q": "¿Qué ángel anunció a Zacarías el nacimiento de Juan?",
+    "ops": [
+     "Miguel",
+     "Rafael",
+     "Gabriel",
+     "Uriel"
+    ],
+    "ok": 2,
+    "ref": "Lucas 1:19",
+    "piensa": 6,
+    "resp": 3.4
+   },
+   {
+    "tipo": "op",
+    "n": 2,
+    "q": "¿Quiénes eran los padres de Juan el Bautista?",
+    "ops": [
+     "José y María",
+     "Zacarías y Elisabet",
+     "Abraham y Sara",
+     "Elcana y Ana"
+    ],
+    "ok": 1,
+    "ref": "Lucas 1:5",
+    "piensa": 6,
+    "resp": 3.4
+   },
+   {
+    "tipo": "op",
+    "n": 3,
+    "q": "¿Qué anciano tomó al niño Jesús en brazos en el templo?",
+    "ops": [
+     "Simeón",
+     "Zacarías",
+     "Nicodemo",
+     "Gamaliel"
+    ],
+    "ok": 0,
+    "ref": "Lucas 2:25-28",
+    "piensa": 6,
+    "resp": 3.4
+   }
+  ],
+  "cierre": "¿Cuántas acertaste? Juega el reto de hoy",
+  "url": "genesis.andresrendon.com/?reto"
+ },
+ "v-completa-padres": {
+  "etiqueta": "Completa el versículo",
+  "escenas": [
+   {
+    "tipo": "op",
+    "q": "«Hijos, obedeced en el Señor a vuestros ___, porque esto es justo»",
+    "ops": [
+     "maestros",
+     "mayores",
+     "padres",
+     "pastores"
+    ],
+    "ok": 2,
+    "ref": "Efesios 6:1",
+    "piensa": 7,
+    "resp": 5
+   }
+  ],
+  "cierre": "¿Lo sabías? Aprende más sobre la familia",
+  "url": "genesis.andresrendon.com/?temas"
+ },
+ "v-mujeres": {
+  "etiqueta": "¿Verdadero o falso?",
+  "escenas": [
+   {
+    "tipo": "vf",
+    "q": "Los apóstoles creyeron enseguida lo que les contaron las mujeres de la tumba vacía.",
+    "v": false,
+    "ref": "Lucas 24:11",
+    "exp": "Les parecían locura las palabras de ellas, y no las creían.",
+    "piensa": 7,
+    "resp": 5
+   }
+  ],
+  "cierre": "¿Acertaste? Hay cientos de preguntas más",
+  "url": "genesis.andresrendon.com"
+ },
+ "v-quiz-samaritana": {
+  "etiqueta": "Quiz de Juan",
+  "intro": {
+   "titulo": "La mujer samaritana",
+   "icono": "💧",
+   "sub": "3 preguntas de Juan 4"
+  },
+  "escenas": [
+   {
+    "tipo": "op",
+    "n": 1,
+    "q": "¿Qué le pidió Jesús a la samaritana?",
+    "ops": [
+     "Que le diera pan",
+     "Que le diera de beber",
+     "Que llamara a su familia",
+     "Que le llevara a la ciudad"
+    ],
+    "ok": 1,
+    "ref": "Juan 4:7",
+    "piensa": 6,
+    "resp": 3.4
+   },
+   {
+    "tipo": "op",
+    "n": 2,
+    "q": "¿Qué le ofreció Jesús?",
+    "ops": [
+     "Pan del cielo",
+     "Vino nuevo",
+     "Agua viva",
+     "Aceite de alegría"
+    ],
+    "ok": 2,
+    "ref": "Juan 4:10",
+    "piensa": 6,
+    "resp": 3.4
+   },
+   {
+    "tipo": "op",
+    "n": 3,
+    "q": "¿Cómo dijo Jesús que hay que adorar al Padre?",
+    "ops": [
+     "En espíritu y en verdad",
+     "Solo en Jerusalén",
+     "Solo en el monte Gerizim",
+     "Con muchos sacrificios"
+    ],
+    "ok": 0,
+    "ref": "Juan 4:23-24",
+    "piensa": 6,
+    "resp": 3.4
+   }
+  ],
+  "cierre": "¿Cuántas acertaste? Juega el reto de hoy",
+  "url": "genesis.andresrendon.com/?reto"
+ },
+ "n-reto-arranca": {
+  "etiqueta": "Reto de Navidad",
+  "intro": {
+   "titulo": "¡Empieza el reto!",
+   "icono": "🎄",
+   "sub": "3 preguntas de la Navidad"
+  },
+  "escenas": [
+   {
+    "tipo": "op",
+    "n": 1,
+    "q": "¿Qué emperador mandó hacer el censo de todo el mundo?",
+    "ops": [
+     "Nerón",
+     "Augusto César",
+     "Tiberio",
+     "Herodes"
+    ],
+    "ok": 1,
+    "ref": "Lucas 2:1",
+    "piensa": 5,
+    "resp": 3.2
+   },
+   {
+    "tipo": "op",
+    "n": 2,
+    "q": "¿De qué ciudad dijo Miqueas que saldría el gobernante de Israel?",
+    "ops": [
+     "Nazaret",
+     "Jerusalén",
+     "Belén",
+     "Jericó"
+    ],
+    "ok": 2,
+    "ref": "Miqueas 5:2",
+    "piensa": 5,
+    "resp": 3.2
+   },
+   {
+    "tipo": "op",
+    "n": 3,
+    "q": "¿Qué señal dio el ángel a los pastores?",
+    "ops": [
+     "Una estrella",
+     "Un niño en un pesebre",
+     "Un cordero",
+     "Una nube"
+    ],
+    "ok": 1,
+    "ref": "Lucas 2:12",
+    "piensa": 5,
+    "resp": 3.2
+   }
+  ],
+  "cierre": "¿Cuántas acertaste? Juega el Reto de Navidad",
+  "url": "genesis.andresrendon.com/?reto",
+  "tema": "navidad"
+ },
+ "n-vf-magos-casa": {
+  "etiqueta": "¿Verdadero o falso? 🎄",
+  "escenas": [
+   {
+    "tipo": "vf",
+    "q": "Los magos encontraron al niño Jesús en un pesebre, junto a los pastores.",
+    "v": false,
+    "ref": "Mateo 2:11",
+    "exp": "Lo encontraron en una casa, con María su madre.",
+    "piensa": 7,
+    "resp": 5
+   }
+  ],
+  "cierre": "¿Acertaste? Juega el Reto de Navidad",
+  "url": "genesis.andresrendon.com/?reto",
+  "tema": "navidad",
+  "deco": "⭐"
+ },
+ "n-completa-gozo": {
+  "etiqueta": "Completa el versículo 🎄",
+  "escenas": [
+   {
+    "tipo": "op",
+    "q": "«No temáis; porque he aquí os doy nuevas de gran ___»",
+    "ops": [
+     "paz",
+     "gozo",
+     "luz",
+     "poder"
+    ],
+    "ok": 1,
+    "ref": "Lucas 2:10",
+    "piensa": 7,
+    "resp": 5
+   }
+  ],
+  "cierre": "¿Lo sabías? Juega el Reto de Navidad",
+  "url": "genesis.andresrendon.com/?reto",
+  "tema": "navidad",
+  "deco": "✨"
+ },
+ "n-quiz-profecias": {
+  "etiqueta": "Reto de Navidad",
+  "intro": {
+   "titulo": "Profecías de Navidad",
+   "icono": "📜",
+   "sub": "3 preguntas"
+  },
+  "escenas": [
+   {
+    "tipo": "op",
+    "n": 1,
+    "q": "Según Isaías, ¿cómo se llamaría el hijo de la virgen?",
+    "ops": [
+     "Samuel",
+     "Emanuel",
+     "Elías",
+     "Salomón"
+    ],
+    "ok": 1,
+    "ref": "Isaías 7:14",
+    "piensa": 5,
+    "resp": 3.2
+   },
+   {
+    "tipo": "op",
+    "n": 2,
+    "q": "¿Cuál de estos nombres da Isaías 9:6 al niño?",
+    "ops": [
+     "Príncipe de Paz",
+     "Rey de Tiro",
+     "Hijo del trueno",
+     "Varón de guerra"
+    ],
+    "ok": 0,
+    "ref": "Isaías 9:6",
+    "piensa": 5,
+    "resp": 3.2
+   },
+   {
+    "tipo": "op",
+    "n": 3,
+    "q": "Según Gálatas 4:4, ¿cuándo envió Dios a su Hijo?",
+    "ops": [
+     "Al cumplirse el tiempo",
+     "Tras el diluvio",
+     "En tiempos de Moisés",
+     "Al caer el templo"
+    ],
+    "ok": 0,
+    "ref": "Gálatas 4:4",
+    "piensa": 5,
+    "resp": 3.2
+   }
+  ],
+  "cierre": "¿Cuántas acertaste? Juega el Reto de Navidad",
+  "url": "genesis.andresrendon.com/?reto",
+  "tema": "navidad"
+ },
+ "n-vf-ana": {
+  "etiqueta": "¿Verdadero o falso? 🎄",
+  "escenas": [
+   {
+    "tipo": "vf",
+    "q": "Ana, la profetisa que habló del niño en el templo, era de la tribu de Judá.",
+    "v": false,
+    "ref": "Lucas 2:36",
+    "exp": "Era de la tribu de Aser.",
+    "piensa": 7,
+    "resp": 5
+   }
+  ],
+  "cierre": "¿Acertaste? Juega el Reto de Navidad",
+  "url": "genesis.andresrendon.com/?reto",
+  "tema": "navidad",
+  "deco": "🕊️"
+ },
+ "n-quiz-pastores": {
+  "etiqueta": "Reto de Navidad",
+  "intro": {
+   "titulo": "La noche en Belén",
+   "icono": "⭐",
+   "sub": "3 preguntas de Lucas 2"
+  },
+  "escenas": [
+   {
+    "tipo": "op",
+    "n": 1,
+    "q": "¿A quiénes anunció el ángel el nacimiento de Jesús?",
+    "ops": [
+     "A los sacerdotes",
+     "A unos pastores",
+     "A los magos",
+     "A Herodes"
+    ],
+    "ok": 1,
+    "ref": "Lucas 2:8-11",
+    "piensa": 5,
+    "resp": 3.2
+   },
+   {
+    "tipo": "op",
+    "n": 2,
+    "q": "¿Dónde acostaron al niño Jesús?",
+    "ops": [
+     "En una cuna",
+     "En un pesebre",
+     "En el templo",
+     "En una barca"
+    ],
+    "ok": 1,
+    "ref": "Lucas 2:7",
+    "piensa": 5,
+    "resp": 3.2
+   },
+   {
+    "tipo": "op",
+    "n": 3,
+    "q": "¿Por qué lo acostaron allí?",
+    "ops": [
+     "Hacía frío",
+     "No había lugar en el mesón",
+     "Lo mandó un ángel",
+     "Era la costumbre"
+    ],
+    "ok": 1,
+    "ref": "Lucas 2:7",
+    "piensa": 5,
+    "resp": 3.2
+   }
+  ],
+  "cierre": "¿Cuántas acertaste? Juega el Reto de Navidad",
+  "url": "genesis.andresrendon.com/?reto",
+  "tema": "navidad"
+ },
+ "n-completa-imposible": {
+  "etiqueta": "Completa el versículo 🎄",
+  "escenas": [
+   {
+    "tipo": "op",
+    "q": "«Porque nada hay ___ para Dios»",
+    "ops": [
+     "oculto",
+     "imposible",
+     "lejano",
+     "pequeño"
+    ],
+    "ok": 1,
+    "ref": "Lucas 1:37",
+    "piensa": 7,
+    "resp": 5
+   }
+  ],
+  "cierre": "¿Lo sabías? Juega el Reto de Navidad",
+  "url": "genesis.andresrendon.com/?reto",
+  "tema": "navidad",
+  "deco": "🌟"
+ },
+ "n-quiz-magos": {
+  "etiqueta": "Reto de Navidad",
+  "intro": {
+   "titulo": "Los magos de oriente",
+   "icono": "👑",
+   "sub": "3 preguntas de Mateo 2"
+  },
+  "escenas": [
+   {
+    "tipo": "op",
+    "n": 1,
+    "q": "¿Qué guió a los magos hasta el niño?",
+    "ops": [
+     "Un ángel",
+     "Una estrella",
+     "Un pastor",
+     "Una nube"
+    ],
+    "ok": 1,
+    "ref": "Mateo 2:9",
+    "piensa": 5,
+    "resp": 3.2
+   },
+   {
+    "tipo": "op",
+    "n": 2,
+    "q": "¿Qué regalos le ofrecieron?",
+    "ops": [
+     "Oro, incienso y mirra",
+     "Pan y vino",
+     "Plata y perfume",
+     "Un cordero"
+    ],
+    "ok": 0,
+    "ref": "Mateo 2:11",
+    "piensa": 5,
+    "resp": 3.2
+   },
+   {
+    "tipo": "op",
+    "n": 3,
+    "q": "¿Cómo supieron que no debían volver a Herodes?",
+    "ops": [
+     "Por José",
+     "En sueños",
+     "Por los pastores",
+     "Por una carta"
+    ],
+    "ok": 1,
+    "ref": "Mateo 2:12",
+    "piensa": 5,
+    "resp": 3.2
+   }
+  ],
+  "cierre": "¿Cuántas acertaste? Juega el Reto de Navidad",
+  "url": "genesis.andresrendon.com/?reto",
+  "tema": "navidad"
+ },
+ "n-vf-nombre": {
+  "etiqueta": "¿Verdadero o falso? 🎄",
+  "escenas": [
+   {
+    "tipo": "vf",
+    "q": "Al niño le pusieron por nombre Jesús a los ocho días, como había dicho el ángel.",
+    "v": true,
+    "ref": "Lucas 2:21",
+    "exp": "Cumplidos los ocho días, le pusieron el nombre que el ángel había dicho.",
+    "piensa": 7,
+    "resp": 5
+   }
+  ],
+  "cierre": "¿Acertaste? Juega el Reto de Navidad",
+  "url": "genesis.andresrendon.com/?reto",
+  "tema": "navidad",
+  "deco": "👶"
+ }
+}

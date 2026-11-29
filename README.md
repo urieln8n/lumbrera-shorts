@@ -95,7 +95,8 @@ punto com». En los subtítulos se ve tal cual está escrito.
    escala es la misma en cada corte, y cada cambio de escena lleva un **corte suave** (fundido de 0,3 s desde el último
    fotograma de la escena anterior, sin retrasar nada).
 6. **Sonido final**: mezcla nivelada a −14 LUFS con una sola ganancia pareja y limitador de pico real como último paso
-   (techo −1,5 dBTP, para que el AAC del mp4 no pase de −1 dBTP; si lo pasa, se rehace solo el audio).
+   (techo −1,5 dBTP). El audio del mp4 va en AAC a 256 kbps; si aun así el códec crea un sobrepico en un ataque brusco,
+   se atenúa solo ese punto (unas décimas de dB) y se rehace la pista de audio. El mp4 nunca pasa de −1 dBTP.
 
 ### Cómo tiene que venir el vídeo base
 
